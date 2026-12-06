@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ronald Rohit J – Aspiring Data & Business Analyst</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap">
+<style>
+:root{--bg:#0a1330;--bg2:#0e1a40;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--text:#eef2ff;--mute:#a9b4d6;--acc:#3ee0c4;--acc2:#4f8bff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background-image:radial-gradient(900px 500px at 85% -5%,rgba(79,139,255,.22),transparent 60%),radial-gradient(700px 400px at 0 30%,rgba(62,224,196,.10),transparent 60%);background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,19,48,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:.2px}
+.links{display:flex;gap:4px;align-items:center;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);font-size:.9rem;font-weight:500}
+.links a:hover,.links a.on{color:var(--text);background:var(--card)}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .95rem Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04122e;border:0}
+.menu{display:none}
+section{padding:84px 0 20px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-1.5px}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.5px;margin-bottom:28px}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+.mute{color:var(--mute)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px)}
+#home{padding-top:64px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+.title{color:var(--acc);font-weight:600;font-size:1.15rem;margin:14px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{padding:18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.stat b{display:block;font-size:2.2rem;line-height:1;font-weight:800;color:var(--acc)}
+.stat span{color:var(--mute);font-size:.88rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;color:var(--mute)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.glass h3{margin-bottom:12px}
+.when{color:var(--acc);font-weight:600;font-size:.9rem;margin:4px 0 14px}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:8px;color:var(--mute)}
+.proj{display:flex;flex-direction:column;gap:12px}
+.slot{border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mute);font-size:.88rem}
+.slot em{display:block;font-style:normal;margin-top:6px;font-size:.8rem}
+.cert{display:flex;gap:12px;align-items:center}
+.cert i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+.contact a.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;word-break:break-word}
+.contact a.row:last-child{border:0}
+.contact a.row:hover span:last-child{color:var(--acc)}
+footer{padding:48px 0;text-align:center;color:var(--mute);font-size:.88rem}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:#0a1330;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.menu{display:inline-block}.links{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;background:var(--bg2);padding:12px 20px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.hero>div:first-child{animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="brand" href="#home">Ronald Rohit J</a>
+<button class="btn menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<ul class="links" id="links">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+<li><a class="btn pri" href="#" data-resume>Download Resume</a></li>
+</ul></nav></div></header>
+
+<main class="wrap">
+<section id="home"><div class="hero">
+<div>
+<p class="mute" style="margin:0">Chennai, Tamil Nadu, India</p>
+<h1>Ronald Rohit J</h1>
+<p class="title">Aspiring Data &amp; Business Analyst</p>
+<p class="mute">B.Com graduate with a finance background and hands-on training in Excel, SQL, Power BI and Python, ready to turn data into clear, useful business insights.</p>
+<div class="cta"><a class="btn pri" href="#projects">View Projects</a><a class="btn" href="#contact">Contact Me</a></div>
+</div>
+<div class="glass" aria-label="Profile at a glance">
+<div class="stats">
+<div class="stat"><b>4</b><span>Projects</span></div>
+<div class="stat"><b>4</b><span>Core tools</span></div>
+<div class="stat"><b>4 mo</b><span>Analyst internship</span></div>
+<div class="stat"><b>5</b><span>Certifications</span></div>
+</div>
+<div class="tools"><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Python</span></div>
+</div>
+</div></section>
+
+<section id="about"><h2>About me</h2>
+<div class="glass"><p>I am a B.Com graduate with a background in finance and training in Data Analytics. I work with Microsoft Excel, SQL, Power BI and Python, and I have knowledge of data analysis, data cleaning, visualization and reporting.</p>
+<p>I bring a foundation in business and financial concepts, along with hands-on experience from data analytics projects. I want to apply my analytical and problem-solving skills to produce meaningful insights and support data-driven decisions across finance, business and technology.</p></div></section>
+
+<section id="skills"><h2>Skills</h2><div class="grid">
+<div class="glass"><h3>Data analytics</h3><div class="tools"><span class="tag">Data Analysis</span><span class="tag">Data Cleaning</span><span class="tag">Data Visualization</span><span class="tag">Exploratory Data Analysis (EDA)</span><span class="tag">Basic Statistics</span></div></div>
+<div class="glass"><h3>Database &amp; SQL</h3><div class="tools"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Joins</span><span class="tag">Subqueries</span><span class="tag">GROUP BY</span><span class="tag">HAVING</span><span class="tag">Aggregate Functions</span><span class="tag">CASE WHEN</span></div></div>
+<div class="glass"><h3>Business intelligence</h3><div class="tools"><span class="tag">Power BI</span><span class="tag">Data Visualization</span><span class="tag">KPI Reporting</span><span class="tag">Dashboard Development</span></div></div>
+<div class="glass"><h3>Excel</h3><div class="tools"><span class="tag">Microsoft Excel</span><span class="tag">Data Analysis</span><span class="tag">Data Cleaning</span><span class="tag">Excel Reporting</span></div></div>
+<div class="glass"><h3>Programming</h3><div class="tools"><span class="tag">Python</span></div></div>
+<div class="glass"><h3>Business &amp; finance</h3><div class="tools"><span class="tag">Business Analysis</span><span class="tag">Financial Analysis Fundamentals</span><span class="tag">Profitability Analysis</span><span class="tag">Business Performance Analysis</span></div></div>
+</div></section>
+
+<section id="experience"><h2>Experience</h2>
+<div class="glass"><h3>Data Analyst Intern (Project Based)</h3>
+<p class="when">Rubixe – Think Ahead Innovations Private Limited · 07/2026</p>
+<ul class="pts">
+<li>Completed a four-month project-based internship involving three capstone projects and one client project in data analytics.</li>
+<li>Applied SQL, Excel, Power BI and Python for data cleaning, analysis, visualization and reporting across project datasets.</li>
+<li>Developed practical skills in exploratory data analysis, KPI reporting and data-driven business insights through hands-on projects.</li>
+</ul></div></section>
+
+<section id="projects"><h2>Projects</h2><div class="grid">
+<article class="glass proj"><h3>HR Analytics &amp; Workforce Insights</h3><div class="tools" style="margin:0"><span class="tag">MySQL</span><span class="tag">Power BI</span></div><p class="mute" style="margin:0">Analyzed employee data to identify workforce trends, hiring patterns and HR KPIs to support employee retention and workforce planning.</p><div class="slot">Dashboard preview<em>Project materials coming soon</em></div></article>
+<article class="glass proj"><h3>Profit Analysis</h3><div class="tools" style="margin:0"><span class="tag">Excel</span><span class="tag">Power BI</span></div><p class="mute" style="margin:0">Analyzed sales and profit data to evaluate business performance, identify trends and generate actionable insights.</p><div class="slot">Dashboard preview<em>Project materials coming soon</em></div></article>
+<article class="glass proj"><h3>IMDb Movies SQL Analysis</h3><div class="tools" style="margin:0"><span class="tag">MySQL</span></div><p class="mute" style="margin:0">Used SQL queries, joins, filtering, sorting and aggregate functions to analyze movie and director datasets.</p><div class="slot">Queries and results<em>Project materials coming soon</em></div></article>
+<article class="glass proj"><h3>Customer Segmentation</h3><div class="tools" style="margin:0"><span class="tag">Client Project</span></div><p class="mute" style="margin:0">Performed customer segmentation analysis to identify customer patterns and support data-driven business insights.</p><div class="slot">Report preview<em>Project materials coming soon</em></div></article>
+</div></section>
+
+<section id="certifications"><h2>Certifications</h2><div class="grid">
+<div class="glass cert"><i></i><h3>Certified Data Analyst (CDA)</h3></div>
+<div class="glass cert"><i></i><h3>Tally Prime</h3></div>
+<div class="glass cert"><i></i><h3>AI Fundamentals (IBM)</h3></div>
+<div class="glass cert"><i></i><h3>Cloud Computing Fundamentals (IBM)</h3></div>
+<div class="glass cert"><i></i><h3>CRM (Ma Foi Foundation)</h3></div>
+</div></section>
+
+<section id="education"><h2>Education</h2>
+<div class="glass"><h3>Bachelor of Commerce (B.Com)</h3><p class="when">2023 – 2026</p><p class="mute" style="margin:0">Patrician College of Arts and Science</p></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<div class="glass contact">
+<a class="row" href="mailto:ronaldrohitjtc@gmail.com"><span class="mute">Email</span><span>ronaldrohitjtc@gmail.com</span></a>
+<a class="row" href="tel:+918939157009"><span class="mute">Phone</span><span>8939157009</span></a>
+<a class="row" href="https://linkedin.com/in/ronald-rohit-j-bb79b1349" target="_blank" rel="noopener"><span class="mute">LinkedIn</span><span>linkedin.com/in/ronald-rohit-j-bb79b1349</span></a>
+<a class="row" href="#" data-github><span class="mute">GitHub</span><span>Coming soon</span></a>
+<a class="row" href="#"><span class="mute">Location</span><span>Vyasarpadi, Chennai, Tamil Nadu, India</span></a>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> Ronald Rohit J</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== EDIT HERE ===== */
+const RESUME_URL = "";   // e.g. "Ronald_Rohit_j_Data_Analyst_Resume.pdf" once the PDF is uploaded
+const GITHUB_URL = "";   // e.g. "https://github.com/your-username"
+/* ===================== */
+const $=s=>document.querySelector(s), toast=$("#toast");let t;
+function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(t);t=setTimeout(()=>toast.classList.remove("show"),2800)}
+document.querySelectorAll("[data-resume]").forEach(a=>{
+  if(RESUME_URL){a.href=RESUME_URL;a.setAttribute("download","")}
+  else a.addEventListener("click",e=>{e.preventDefault();say("Resume PDF will be available soon.")})
+});
+document.querySelectorAll("[data-github]").forEach(a=>{
+  if(GITHUB_URL){a.href=GITHUB_URL;a.target="_blank";a.rel="noopener";a.lastElementChild.textContent=GITHUB_URL.replace(/^https?:\/\//,"")}
+  else a.addEventListener("click",e=>{e.preventDefault();say("GitHub link will be added soon.")})
+});
+document.querySelector(".contact a.row:last-child").addEventListener("click",e=>e.preventDefault());
+const links=$("#links"),menu=$("#menu");
+menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+const navA=[...document.querySelectorAll(".links a[href^='#']:not(.btn)")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
+$("#yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
