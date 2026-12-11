@@ -61,6 +61,235 @@ footer{padding:48px 0;text-align:center;color:var(--mute);font-size:.88rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .hero>div:first-child{animation:in .8s ease both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== PROJECTS SECTION (all rules prefixed pj-) ===== */
+/* ── Theme tokens ───────────────────────────────────────────────────────────
+   Defaults are a dark-navy glass palette. To follow your existing theme
+   exactly, point these to your own variables, e.g.
+       --pj-accent: var(--accent);   --pj-text: var(--text-color);          */
+.pj-scope{
+  --pj-bg:#0a1228;
+  --pj-surface:rgba(255,255,255,.045);
+  --pj-surface-2:rgba(255,255,255,.08);
+  --pj-border:var(--line,rgba(255,255,255,.12));
+  --pj-border-strong:rgba(255,255,255,.2);
+  --pj-text:var(--text,#eef2ff);
+  --pj-muted:var(--mute,#a9b4d6);
+  --pj-accent:var(--acc,#3ee0c4);
+  --pj-accent-2:var(--acc2,#4f8bff);
+  --pj-good:#34d399;
+  --pj-radius:22px;
+  --pj-ease:cubic-bezier(.2,.8,.2,1);
+  font-family:inherit;
+  color:var(--pj-text);
+}
+.pj-scope *,.pj-scope *::before,.pj-scope *::after{box-sizing:border-box}
+.pj-scope :focus-visible{outline:2px solid var(--pj-accent);outline-offset:3px;border-radius:8px}
+.pj-scope button{font:inherit;color:inherit}
+html.pj-lock{overflow:hidden}
+
+.pj-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pj-accent)}
+.pj-eyebrow::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,var(--pj-accent),transparent)}
+.pj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
+
+.pj-card{position:relative;display:flex;flex-direction:column;border-radius:var(--pj-radius);overflow:hidden;cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid var(--pj-border);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 18px 50px rgba(2,6,20,.35);
+  opacity:0;transform:translateY(26px);
+  transition:opacity .7s var(--pj-ease),transform .5s var(--pj-ease),box-shadow .4s,border-color .4s}
+.pj-card.pj-in{opacity:1;transform:none}
+.pj-card.pj-in:hover{transform:translateY(-8px);border-color:rgba(62,224,196,.45);box-shadow:0 30px 70px rgba(2,6,20,.55),0 0 0 1px rgba(62,224,196,.25),0 0 50px rgba(62,224,196,.12)}
+.pj-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(62,224,196,.14),transparent 42%)}
+.pj-card:hover::after{opacity:1}
+.pj-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1330}
+.pj-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--pj-ease)}
+.pj-card:hover .pj-media img{transform:scale(1.06)}
+.pj-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.05) 40%,rgba(10,18,40,.75));pointer-events:none}
+.pj-index{position:absolute;left:16px;bottom:14px;z-index:2;font-weight:700;font-size:.8rem;letter-spacing:.12em;padding:6px 11px;border-radius:999px;
+  background:rgba(8,14,34,.7);border:1px solid var(--pj-border-strong);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pj-kind{position:absolute;right:16px;bottom:14px;z-index:2;font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px;color:#06122b;
+  background:linear-gradient(90deg,var(--pj-accent),var(--pj-accent-2))}
+.pj-card-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px;position:relative;z-index:1}
+.pj-card-sub{margin:0 0 6px;font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pj-accent)}
+.pj-card h3{margin:0 0 10px;font-size:1.4rem;line-height:1.25;letter-spacing:-.01em}
+.pj-card-text{margin:0 0 16px;color:var(--pj-muted);line-height:1.65;font-size:.96rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pj-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pj-chip{padding:5px 11px;border-radius:999px;font-size:.78rem;color:#cfe0ff;background:rgba(255,255,255,.055);border:1px solid var(--pj-border);white-space:nowrap}
+.pj-chip.pj-more{color:var(--pj-muted)}
+.pj-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 22px;padding-top:18px;border-top:1px solid var(--pj-border)}
+.pj-mini b{display:block;font-size:1.15rem;letter-spacing:-.01em}
+.pj-mini span{display:block;margin-top:2px;font-size:.72rem;line-height:1.35;color:var(--pj-muted)}
+.pj-cta{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;cursor:pointer;
+  font-weight:600;font-size:.95rem;border:1px solid rgba(62,224,196,.4);color:#eaf8ff;
+  background:linear-gradient(135deg,rgba(62,224,196,.18),rgba(79,139,255,.18));transition:all .35s var(--pj-ease)}
+.pj-cta svg{width:18px;height:18px;transition:transform .35s var(--pj-ease)}
+.pj-card:hover .pj-cta,.pj-cta:hover{background:linear-gradient(135deg,var(--pj-accent),var(--pj-accent-2));color:#06122b;border-color:transparent}
+.pj-card:hover .pj-cta svg{transform:translateX(5px)}
+
+.pj-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.pj-modal.pj-open{visibility:visible;opacity:1}
+.pj-backdrop{position:absolute;inset:0;background:rgba(3,7,20,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pj-dialog{position:relative;width:min(1120px,100%);height:min(94vh,1000px);display:flex;flex-direction:column;overflow:hidden;border-radius:26px;
+  background:linear-gradient(180deg,rgba(19,30,66,.97),rgba(8,14,34,.985));border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 50px 140px rgba(0,0,0,.65);transform:translateY(34px) scale(.97);transition:transform .45s var(--pj-ease)}
+.pj-open .pj-dialog{transform:none}
+.pj-close{position:absolute;top:16px;right:16px;z-index:6;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;cursor:pointer;
+  background:rgba(8,14,34,.75);border:1px solid var(--pj-border-strong);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:all .3s}
+.pj-close:hover{background:var(--pj-accent);color:#06122b;transform:rotate(90deg)}
+.pj-close svg{width:20px;height:20px}
+.pj-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.pj-hero{position:relative;padding:54px 40px 34px;isolation:isolate;overflow:hidden}
+.pj-hero-bg{position:absolute;inset:-20px;z-index:-2;background-size:cover;background-position:top center;filter:blur(26px) saturate(1.1);opacity:.5;transform:scale(1.1)}
+.pj-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,20,48,.55),rgba(10,17,40,.98))}
+.pj-hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:center}
+.pj-hero h2{margin:8px 0 10px;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.12;letter-spacing:-.025em}
+.pj-hero p{margin:0 0 18px;color:var(--pj-muted);line-height:1.65}
+.pj-hero-img{border-radius:16px;overflow:hidden;border:1px solid var(--pj-border-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#070d22}
+.pj-hero-img img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:top}
+.pj-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.pj-stat{padding:14px 16px;border-radius:14px;background:var(--pj-surface);border:1px solid var(--pj-border)}
+.pj-stat b{display:block;font-size:1.35rem;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,var(--pj-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pj-stat span{display:block;margin-top:3px;font-size:.76rem;color:var(--pj-muted);line-height:1.35}
+.pj-nav{position:sticky;top:0;z-index:5;padding:12px 76px 12px 40px;
+  background:rgba(10,17,40,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-block:1px solid var(--pj-border)}
+.pj-nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.pj-nav-in::-webkit-scrollbar{display:none}
+.pj-nav button{flex:none;padding:8px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--pj-muted);cursor:pointer;font-size:.84rem;font-weight:500;transition:all .25s}
+.pj-nav button:hover{color:var(--pj-text);background:var(--pj-surface-2)}
+.pj-nav button.pj-active{color:#06122b;background:linear-gradient(90deg,var(--pj-accent),var(--pj-accent-2));font-weight:600}
+.pj-sec{padding:38px 40px;border-bottom:1px solid rgba(255,255,255,.06);scroll-margin-top:64px}
+.pj-sec:last-child{border-bottom:0;padding-bottom:56px}
+.pj-sec h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:1.35rem;letter-spacing:-.01em}
+.pj-sec h3::before{content:"";width:6px;height:24px;border-radius:4px;background:linear-gradient(180deg,var(--pj-accent),var(--pj-accent-2))}
+.pj-sec h4{margin:26px 0 12px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pj-accent)}
+.pj-sec p{margin:0 0 14px;line-height:1.75;color:#cdd8f2;max-width:80ch}
+.pj-list{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:84ch}
+.pj-list li{position:relative;padding:12px 16px 12px 44px;border-radius:12px;background:var(--pj-surface);border:1px solid var(--pj-border);line-height:1.6;color:#d3def7}
+.pj-list li::before{content:"";position:absolute;left:17px;top:18px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--pj-accent) 35%,transparent 40%);box-shadow:0 0 0 2px rgba(62,224,196,.35)}
+ol.pj-list{counter-reset:pj}
+ol.pj-list li{counter-increment:pj}
+ol.pj-list li::before{content:counter(pj);display:grid;place-items:center;left:12px;top:11px;width:24px;height:24px;font-size:.78rem;font-weight:700;color:#06122b;background:var(--pj-accent);box-shadow:none}
+.pj-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:6px}
+.pj-fact{padding:14px 16px;border-radius:14px;background:var(--pj-surface);border:1px solid var(--pj-border)}
+.pj-fact span{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pj-muted);margin-bottom:5px}
+.pj-fact b{font-weight:600;line-height:1.5;color:#eef3ff}
+.pj-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.pj-tool{padding:16px 18px;border-radius:14px;background:var(--pj-surface);border:1px solid var(--pj-border);transition:border-color .3s,transform .3s}
+.pj-tool:hover{border-color:rgba(62,224,196,.4);transform:translateY(-3px)}
+.pj-tool b{display:block;margin-bottom:5px;color:var(--pj-accent)}
+.pj-tool span{font-size:.9rem;line-height:1.55;color:var(--pj-muted)}
+.pj-steps{display:grid;gap:0;max-width:86ch;position:relative}
+.pj-step{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:22px}
+.pj-step:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:2px;width:2px;background:linear-gradient(180deg,rgba(62,224,196,.5),rgba(62,224,196,.05))}
+.pj-step i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-weight:700;color:#06122b;background:linear-gradient(135deg,var(--pj-accent),var(--pj-accent-2))}
+.pj-step b{display:block;margin:2px 0 4px;font-size:1.02rem}
+.pj-step span{color:var(--pj-muted);line-height:1.65;font-size:.95rem}
+.pj-table-wrap{overflow-x:auto;border:1px solid var(--pj-border);border-radius:14px;background:var(--pj-surface);margin:6px 0 18px}
+.pj-table-wrap table{width:100%;border-collapse:collapse;min-width:520px;font-size:.92rem}
+.pj-table-wrap th{padding:12px 16px;text-align:left;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pj-muted);background:rgba(255,255,255,.04);white-space:nowrap}
+.pj-table-wrap td{padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);color:#d3def7;line-height:1.5;vertical-align:top}
+.pj-table-wrap tr:hover td{background:rgba(255,255,255,.03)}
+.pj-table-wrap td:first-child{font-weight:600;color:#f0f5ff}
+.pj-cap{margin:-8px 0 18px;font-size:.82rem;color:var(--pj-muted)}
+
+.pj-code-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.pj-code-tabs button{flex:none;padding:7px 13px;border-radius:10px;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--pj-muted);background:var(--pj-surface);border:1px solid var(--pj-border);transition:all .25s}
+.pj-code-tabs button:hover{color:var(--pj-text)}
+.pj-code-tabs button.pj-active{color:#06122b;background:var(--pj-accent);border-color:transparent;font-weight:600}
+.pj-code{border-radius:16px;overflow:hidden;background:#060b1d;border:1px solid var(--pj-border)}
+.pj-code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--pj-border)}
+.pj-code-head span{font-size:.8rem;color:var(--pj-muted)}
+.pj-code-head span b{color:var(--pj-text);font-weight:600}
+.pj-copy{padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.78rem;background:var(--pj-surface-2);border:1px solid var(--pj-border);transition:all .25s}
+.pj-copy:hover{background:var(--pj-accent);color:#06122b}
+.pj-code pre{margin:0;padding:18px 20px;overflow:auto;max-height:440px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6e2ff;tab-size:4}
+.pj-code pre code{font:inherit;white-space:pre}
+.pj-code .t-k{color:#8ab4ff;font-weight:600}.pj-code .t-s{color:#7ee0b5}.pj-code .t-n{color:#ffcf7a}
+.pj-code .t-c{color:#6f7fae;font-style:italic}.pj-code .t-f{color:#c4a7ff}
+.pj-result{margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25);border-left:4px solid var(--pj-good);font-size:.9rem;line-height:1.55;color:#d3f5e6}
+.pj-result b{color:var(--pj-good);margin-right:6px}
+.pj-note{margin-top:10px;font-size:.84rem;color:var(--pj-muted)}
+
+.pj-gal-main{position:relative;display:grid;place-items:center;height:clamp(260px,56vh,580px);border-radius:18px;overflow:hidden;cursor:zoom-in;
+  background:radial-gradient(circle at 50% 0,#10204a,#060b1c 70%);border:1px solid var(--pj-border)}
+.pj-gal-main img{max-width:100%;max-height:100%;object-fit:contain;display:block;animation:pjfade .5s var(--pj-ease)}
+@keyframes pjfade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.pj-gal-hint,.pj-gal-count{position:absolute;bottom:12px;padding:6px 12px;border-radius:999px;font-size:.74rem;background:rgba(6,11,28,.8);border:1px solid var(--pj-border);pointer-events:none}
+.pj-gal-hint{left:14px;color:var(--pj-muted)}.pj-gal-count{right:14px}
+.pj-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;
+  background:rgba(6,11,28,.8);border:1px solid var(--pj-border-strong);transition:all .25s}
+.pj-arrow:hover{background:var(--pj-accent);color:#06122b}
+.pj-arrow svg{width:20px;height:20px}
+.pj-prev{left:12px}.pj-next{right:12px}
+.pj-gal-cap{margin:14px 2px 12px;font-size:.95rem;color:#d3def7;line-height:1.55}
+.pj-gal-cap small{display:block;margin-top:2px;color:var(--pj-muted);font-size:.8rem}
+.pj-thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.pj-thumbs button{flex:none;width:112px;height:70px;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#060b1c;border:2px solid transparent;opacity:.6;transition:all .25s}
+.pj-thumbs button:hover{opacity:1}
+.pj-thumbs button.pj-active{opacity:1;border-color:var(--pj-accent);box-shadow:0 0 0 3px rgba(62,224,196,.18)}
+.pj-thumbs img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+
+.pj-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:6px}
+.pj-kpi{padding:18px;border-radius:16px;background:linear-gradient(160deg,rgba(62,224,196,.1),rgba(79,139,255,.06));border:1px solid rgba(62,224,196,.22)}
+.pj-kpi b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+.pj-kpi span{display:block;margin-top:4px;font-size:.82rem;line-height:1.4;color:var(--pj-muted)}
+.pj-bars{padding:18px 20px;border-radius:16px;background:var(--pj-surface);border:1px solid var(--pj-border);margin-bottom:14px}
+.pj-bars h5{margin:0 0 14px;font-size:.95rem}
+.pj-bar{display:grid;grid-template-columns:minmax(110px,190px) 1fr auto;gap:12px;align-items:center;margin:9px 0;font-size:.88rem}
+.pj-bar-track{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.pj-bar-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pj-accent),var(--pj-accent-2));transition:width 1.1s var(--pj-ease)}
+.pj-go .pj-bar-fill{width:var(--w)}
+.pj-bar em{font-style:normal;color:var(--pj-muted);white-space:nowrap}
+.pj-biz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pj-biz div{padding:18px 20px;border-radius:16px;background:var(--pj-surface);border:1px solid var(--pj-border);transition:transform .3s,border-color .3s}
+.pj-biz div:hover{transform:translateY(-3px);border-color:rgba(62,224,196,.35)}
+.pj-biz b{display:block;margin-bottom:6px}
+.pj-biz span{font-size:.92rem;line-height:1.6;color:var(--pj-muted)}
+.pj-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pj-res a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;text-decoration:none;color:inherit;background:var(--pj-surface);border:1px solid var(--pj-border);transition:all .3s var(--pj-ease)}
+.pj-res a:hover{transform:translateY(-4px);border-color:rgba(62,224,196,.5);background:rgba(62,224,196,.08)}
+.pj-res i{flex:none;display:grid;place-items:center;width:46px;height:52px;border-radius:10px;font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#06122b;background:linear-gradient(160deg,var(--pj-accent),var(--pj-accent-2))}
+.pj-res b{display:block;font-size:.95rem;line-height:1.35}
+.pj-res small{display:block;margin-top:3px;color:var(--pj-muted);font-size:.78rem}
+
+.pj-lb{position:fixed;inset:0;z-index:10000;display:none;grid-template-rows:1fr auto;background:rgba(2,5,15,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pj-lb.pj-open{display:grid;animation:pjfade .3s}
+.pj-lb-stage{position:relative;display:grid;place-items:center;padding:56px 70px 10px;min-height:0}
+.pj-lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.pj-lb-cap{padding:6px 24px 24px;text-align:center;color:#d3def7;font-size:.95rem}
+.pj-lb .pj-close{top:14px;right:14px}
+.pj-lb .pj-prev{left:14px}.pj-lb .pj-next{right:14px}
+.pj-missing{display:grid;place-items:center;width:100%;height:100%;min-height:180px;padding:20px;text-align:center;font-size:.8rem;color:var(--pj-muted);background:repeating-linear-gradient(45deg,#0b1430,#0b1430 12px,#0d1838 12px,#0d1838 24px)}
+
+@media (max-width:1000px){
+  .pj-hero-top{grid-template-columns:1fr}.pj-hero-img{order:-1}
+  .pj-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){.pj-grid{grid-template-columns:1fr;gap:22px}}
+@media (max-width:720px){
+  .pj-modal{padding:0}
+  .pj-dialog{width:100%;height:100vh;border-radius:0;border:0}
+  @supports (height:100dvh){.pj-dialog{height:100dvh}}
+  .pj-hero{padding:64px 20px 24px}
+  .pj-nav{padding:10px 64px 10px 16px}
+  .pj-sec{padding:30px 20px}
+  .pj-bar{grid-template-columns:1fr auto;row-gap:5px}
+  .pj-bar-track{grid-column:1 / -1;order:3}
+  .pj-gal-main{height:clamp(220px,42vh,420px)}
+  .pj-arrow{width:38px;height:38px}
+  .pj-thumbs button{width:92px;height:58px}
+  .pj-lb-stage{padding:60px 12px 8px}
+  .pj-lb .pj-arrow{top:auto;bottom:70px;transform:none}
+  .pj-card-body{padding:20px 20px 22px}
+}
+@media (max-width:420px){.pj-mini{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){
+  .pj-scope *,.pj-scope *::before,.pj-scope *::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .pj-card{opacity:1;transform:none}.pj-scroll{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -107,22 +336,19 @@ footer{padding:48px 0;text-align:center;color:var(--mute);font-size:.88rem}
 
 <section id="experience"><h2>Experience</h2>
 <div class="glass"><h3>Data Analyst Intern (Project Based)</h3>
-<p class="when">Rubixe.com – Think Ahead Innovations Private Limited | 30 June 2026 – 30 November 2026 | 5 Months</p>
+<p class="when">Rubixe – Think Ahead Innovations Private Limited · 07/2026</p>
 <ul class="pts">
-<li>Successfully completed a five-month project-based internship involving three capstone projects and one client project in data analytics.</li>
+<li>Completed a four-month project-based internship involving three capstone projects and one client project in data analytics.</li>
 <li>Applied SQL, Excel, Power BI and Python for data cleaning, analysis, visualization and reporting across project datasets.</li>
 <li>Developed practical skills in exploratory data analysis, KPI reporting and data-driven business insights through hands-on projects.</li>
 </ul></div></section>
 
-<section id="projects"><h2>Projects</h2><div class="grid">
-<article class="glass proj"><h3>HR Analytics &amp; Workforce Insights</h3><div class="tools" style="margin:0"><span class="tag">MySQL</span><span class="tag">Power BI</span></div><p class="mute" style="margin:0">Analyzed employee data to identify workforce trends, hiring patterns and HR KPIs to support employee retention and workforce planning.</p><div class="slot">Dashboard preview<em>Project materials coming soon</em></div></article>
-<article class="glass proj"><h3>Profit Analysis</h3><div class="tools" style="margin:0"><span class="tag">Excel</span><span class="tag">Power BI</span></div><p class="mute" style="margin:0">Analyzed sales and profit data to evaluate business performance, identify trends and generate actionable insights.</p><div class="slot">Dashboard preview<em>Project materials coming soon</em></div></article>
-<article class="glass proj"><h3>IMDb Movies SQL Analysis</h3><div class="tools" style="margin:0"><span class="tag">MySQL</span></div><p class="mute" style="margin:0">Used SQL queries, joins, filtering, sorting and aggregate functions to analyze movie and director datasets.</p><div class="slot">Queries and results<em>Project materials coming soon</em></div></article>
-<article class="glass proj"><h3>Customer Segmentation</h3><div class="tools" style="margin:0"><span class="tag">Client Project</span></div><p class="mute" style="margin:0">Performed customer segmentation analysis to identify customer patterns and support data-driven business insights.</p><div class="slot">Report preview<em>Project materials coming soon</em></div></article>
-</div></section>
+<section id="projects"><h2>Projects</h2>
+<p class="mute">Four end-to-end data analytics projects across HR, finance, SQL and customer analytics. Open any project to see the dataset, method, code, dashboards, findings and supporting documents.</p>
+<div class="pj-scope pj-grid" id="pjGrid"></div>
+</section>
 
 <section id="certifications"><h2>Certifications</h2><div class="grid">
-<div class="glass cert"><i></i><h3>Certified Data Analyst (IABAC)</h3></div>
 <div class="glass cert"><i></i><h3>Certified Data Analyst (CDA)</h3></div>
 <div class="glass cert"><i></i><h3>Tally Prime</h3></div>
 <div class="glass cert"><i></i><h3>AI Fundamentals (IBM)</h3></div>
@@ -142,13 +368,35 @@ footer{padding:48px 0;text-align:center;color:var(--mute);font-size:.88rem}
 <a class="row" href="#"><span class="mute">Location</span><span>Vyasarpadi, Chennai, Tamil Nadu, India</span></a>
 </div></section>
 </main>
+
+<!-- ===== PROJECT DETAILS MODAL + IMAGE VIEWER ===== -->
+<div class="pj-scope pj-modal" id="pjModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pjModalTitle">
+  <div class="pj-backdrop" data-act="close"></div>
+  <div class="pj-dialog" id="pjDialog">
+    <button class="pj-close" type="button" data-act="close" aria-label="Close project details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="pj-scroll" id="pjScroll"></div>
+  </div>
+</div>
+<div class="pj-scope pj-lb" id="pjLightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <button class="pj-close" type="button" data-lb="close" aria-label="Close image viewer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="pj-lb-stage">
+    <button class="pj-arrow pj-prev" type="button" data-lb="prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="pjLbImg" alt="">
+    <button class="pj-arrow pj-next" type="button" data-lb="next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="pj-lb-cap" id="pjLbCap"></div>
+</div>
 <footer>© <span id="yr"></span> Ronald Rohit J</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ===== EDIT HERE ===== */
 const RESUME_URL = "Ronald_Rohit_j_Data_Analyst_Resume.pdf";   // e.g. "Ronald_Rohit_j_Data_Analyst_Resume.pdf" once the PDF is uploaded
-const GITHUB_URL = "";   // e.g. "https://github.com/your-username"
+const GITHUB_URL = "https://github.com/ronaldrohitj-star";   // e.g. "https://github.com/your-username"
 /* ===================== */
 const $=s=>document.querySelector(s), toast=$("#toast");let t;
 function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(t);t=setTimeout(()=>toast.classList.remove("show"),2800)}
@@ -168,6 +416,1858 @@ const navA=[...document.querySelectorAll(".links a[href^='#']:not(.btn)")];
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
 $("#yr").textContent=new Date().getFullYear();
+</script>
+<script>
+/* ===== PROJECTS SECTION (self-contained, wrapped in an IIFE) ===== */
+(function () {
+  "use strict";
+
+  /* Project content – taken only from the project files */
+  var PROJECTS = [
+ {
+  "id": "hr-analytics",
+  "title": "HR Analytics & Workforce Insights",
+  "subtitle": "Capstone PRDA-03 · KPI dashboard",
+  "kind": "Power BI",
+  "card": "Power BI dashboard analysing 22,214 employee records: workforce mix, hiring trends, work location and department concentration, with recommendations for retention and workforce planning.",
+  "tools": [
+   {
+    "name": "MySQL Workbench",
+    "use": "Used to access the employee data and organise the information for analysis."
+   },
+   {
+    "name": "Power BI",
+    "use": "Used to review and visualise the data in a dashboard of KPI cards, a line chart, a donut chart and bar charts."
+   }
+  ],
+  "stats": [
+   {
+    "v": "22,214",
+    "l": "employee records analysed"
+   },
+   {
+    "v": "13",
+    "l": "columns of data"
+   },
+   {
+    "v": "24.75%",
+    "l": "of records are remote work"
+   },
+   {
+    "v": "38.43",
+    "l": "average age (years)"
+   }
+  ],
+  "preview": {
+   "src": "assets/projects/hr-analytics/hr-dashboard.jpg",
+   "alt": "HR Analytics Power BI dashboard",
+   "pos": "top left"
+  },
+  "overview": "This capstone project analyses 22,214 employee records to understand total employees, active and terminated status, average age, remote versus headquarters work distribution and yearly hiring patterns. Gender, state, department and race distributions are examined to understand workforce composition. The data was accessed through MySQL Workbench and visualised in Power BI, and the observations are turned into practical recommendations for employee retention, workforce planning, flexible work and HR decision-making.",
+  "objective": {
+   "intro": "The project brief asked for the following deliverables, which guided the analysis:",
+   "items": [
+    "Get the data from the database.",
+    "Create 3 KPIs: number of employees, percentage of workers working remotely and at headquarters, and average age.",
+    "Line chart: show the hiring rate by year.",
+    "Donut chart: represent the gender of employees.",
+    "Three bar charts: show employees by state, by department and by race.",
+    "Analyse all features of the dataset and derive multiple insights.",
+    "Visualise the data (Power BI was used) and give suggestions to the company."
+   ]
+  },
+  "dataset": {
+   "facts": [
+    {
+     "k": "Records",
+     "v": "22,214 employee records"
+    },
+    {
+     "k": "Columns",
+     "v": "13"
+    },
+    {
+     "k": "Source",
+     "v": "HR employee dataset provided for the capstone, accessed through MySQL Workbench"
+    },
+    {
+     "k": "Fields include",
+     "v": "Employee ID, names, birth date, age, race, department, job title, work location, hire date, termination date, city and state"
+    }
+   ],
+   "note": "Total employees counts all records, including current and former staff; it is not the number currently employed."
+  },
+  "prep": [
+   "Reviewed and cleaned the employee records before analysis.",
+   "Organised the information using MySQL Workbench.",
+   "Average age (38.43 years) is the mean age calculated from birth date.",
+   "Active (about 18K) and terminated (about 4K) employee values are shown rounded in the source output, so they are treated as approximate rather than exact counts."
+  ],
+  "method": {
+   "steps": [
+    {
+     "t": "Retrieve the data",
+     "d": "Access the HR employee dataset from the database using MySQL Workbench."
+    },
+    {
+     "t": "Review and clean",
+     "d": "Review the 22,214 records and 13 columns and clean the data before analysis."
+    },
+    {
+     "t": "Build the KPIs",
+     "d": "Create KPI cards for total employees, active and terminated employees, average age, remote work % and HQ work %."
+    },
+    {
+     "t": "Visualise in Power BI",
+     "d": "Line chart for hiring by year, donut chart for gender, and bar charts for employees by state, department and race."
+    },
+    {
+     "t": "Analyse the features",
+     "d": "Interpret each KPI and chart across status, age, work location, hiring, gender, state, department and race."
+    },
+    {
+     "t": "Recommend",
+     "d": "Turn the patterns into recommendations for retention, workforce planning, flexible work and regular HR reporting."
+    }
+   ]
+  },
+  "gallery": [
+   {
+    "src": "assets/projects/hr-analytics/hr-dashboard.jpg",
+    "caption": "HR Analytics Power BI dashboard",
+    "sub": "KPI cards, hiring trend, gender donut, and employees by state, department and race"
+   },
+   {
+    "src": "assets/projects/hr-analytics/hr-slide-kpi-cards.jpg",
+    "caption": "Presentation slide · KPI cards",
+    "sub": "Total, active, terminated, average age, remote and HQ work"
+   },
+   {
+    "src": "assets/projects/hr-analytics/hr-slide-hiring-gender.jpg",
+    "caption": "Presentation slide · Hiring trend and gender insights",
+    "sub": "1,122 hires in 2001, peak of 1,147, and 1,012 in 2020"
+   },
+   {
+    "src": "assets/projects/hr-analytics/hr-slide-insights.jpg",
+    "caption": "Presentation slide · State, department and race insights"
+   },
+   {
+    "src": "assets/projects/hr-analytics/hr-slide-recommendations.jpg",
+    "caption": "Presentation slide · Recommendations"
+   }
+  ],
+  "findings": {
+   "cards": [
+    {
+     "v": "22,214",
+     "l": "total employee records"
+    },
+    {
+     "v": "≈18K / ≈4K",
+     "l": "active / terminated (rounded in the source)"
+    },
+    {
+     "v": "75.25%",
+     "l": "HQ-based (24.75% remote)"
+    },
+    {
+     "v": "81.1%",
+     "l": "of records are in Ohio"
+    }
+   ],
+   "bullets": [
+    "Hiring rose sharply from about 220 in 2000 to 1,122 in 2001, then stayed near 1,050–1,150 per year, with a peak labelled value of 1,147 and 1,012 in 2020.",
+    "Gender distribution: 50.81% male (11,288), 46.46% female (10,321) and 2.72% non-conforming (605).",
+    "Strong geographic concentration: Ohio has 18,025 employee records, far ahead of Pennsylvania (1,115) and Illinois (868).",
+    "Engineering (6,686) and Accounting (3,333) together account for 10,019 records, or 45.1% of the dataset.",
+    "Auditing (52) and Legal (311) are the smallest departments.",
+    "Race chart (rounded): White is largest at about 6.3K; Two or More Races, Black or African American and Asian are about 3.6K each."
+   ],
+   "bars": [
+    {
+     "title": "Employees by state",
+     "items": [
+      {
+       "l": "Ohio",
+       "v": 18025,
+       "d": "18,025"
+      },
+      {
+       "l": "Pennsylvania",
+       "v": 1115,
+       "d": "1,115"
+      },
+      {
+       "l": "Illinois",
+       "v": 868,
+       "d": "868"
+      },
+      {
+       "l": "Indiana",
+       "v": 700,
+       "d": "700"
+      },
+      {
+       "l": "Michigan",
+       "v": 673,
+       "d": "673"
+      },
+      {
+       "l": "Kentucky",
+       "v": 451,
+       "d": "451"
+      },
+      {
+       "l": "Wisconsin",
+       "v": 382,
+       "d": "382"
+      }
+     ]
+    },
+    {
+     "title": "Employees by department",
+     "items": [
+      {
+       "l": "Engineering",
+       "v": 6686,
+       "d": "6,686 · 30.1%"
+      },
+      {
+       "l": "Accounting",
+       "v": 3333,
+       "d": "3,333 · 15.0%"
+      },
+      {
+       "l": "Sales",
+       "v": 1832,
+       "d": "1,832 · 8.2%"
+      },
+      {
+       "l": "Human Resources",
+       "v": 1807,
+       "d": "1,807 · 8.1%"
+      },
+      {
+       "l": "Training",
+       "v": 1692,
+       "d": "1,692 · 7.6%"
+      },
+      {
+       "l": "Services",
+       "v": 1686,
+       "d": "1,686 · 7.6%"
+      },
+      {
+       "l": "Business Development",
+       "v": 1642,
+       "d": "1,642 · 7.4%"
+      },
+      {
+       "l": "Research and Development",
+       "v": 1084,
+       "d": "1,084 · 4.9%"
+      },
+      {
+       "l": "Support",
+       "v": 954,
+       "d": "954 · 4.3%"
+      },
+      {
+       "l": "Product Management",
+       "v": 641,
+       "d": "641 · 2.9%"
+      },
+      {
+       "l": "Marketing",
+       "v": 494,
+       "d": "494 · 2.2%"
+      },
+      {
+       "l": "Legal",
+       "v": 311,
+       "d": "311 · 1.4%"
+      },
+      {
+       "l": "Auditing",
+       "v": 52,
+       "d": "52 · 0.2%"
+      }
+     ]
+    }
+   ]
+  },
+  "business": {
+   "intro": "The findings were translated into the following business solutions for HR leadership:",
+   "items": [
+    {
+     "t": "Employee retention strategy",
+     "d": "Review exit records and feedback to understand why employees leave, then consider engagement and retention initiatives based on the findings."
+    },
+    {
+     "t": "Strategic workforce planning",
+     "d": "Use yearly hiring patterns and department distribution to support recruitment planning aligned with business growth, workload and staffing needs."
+    },
+    {
+     "t": "Geographic and flexible work",
+     "d": "With a high concentration in Ohio and 24.75% remote work, evaluate wider talent pipelines and suitable remote or hybrid roles."
+    },
+    {
+     "t": "Department coverage and development",
+     "d": "Review workload, succession plans and backup staffing in both large and very small departments, and identify training needs."
+    },
+    {
+     "t": "Diversity and inclusion",
+     "d": "Monitor representation and employee experience across roles and use appropriate HR metrics to assess outcomes."
+    },
+    {
+     "t": "HR performance monitoring",
+     "d": "Track exact active and terminated counts, department-level turnover, tenure and hiring trends through a regular Power BI reporting process."
+    }
+   ],
+   "limits": [
+    "Active and terminated values are rounded (about 18K and 4K), so exact retention rates cannot be calculated from them.",
+    "Department size alone does not show whether staffing is sufficient.",
+    "The demographic breakdown describes representation only; it does not show hiring, progression or retention outcomes."
+   ]
+  },
+  "resources": [
+   {
+    "label": "HR Analytics KPI Analysis Report",
+    "file": "assets/docs/hr-analytics/HR_Analytics_KPI_Report.pdf",
+    "kind": "PDF",
+    "meta": "8-page report · 267 KB"
+   },
+   {
+    "label": "HR Analyst Project Presentation",
+    "file": "assets/docs/hr-analytics/HR_Analytics_Presentation.pptx",
+    "kind": "PPT",
+    "meta": "11 slides · 371 KB"
+   }
+  ]
+ },
+ {
+  "id": "profit-analysis",
+  "title": "Profit Analysis",
+  "subtitle": "Startup profitability · Multiple Linear Regression",
+  "kind": "Python + Power BI",
+  "card": "Multiple linear regression and a Power BI dashboard exploring how R&D, Administration and Marketing spend relate to profit across 50 startups in three states.",
+  "tools": [
+   {
+    "name": "MySQL",
+    "use": "Used to access and retrieve the project dataset from the provided database."
+   },
+   {
+    "name": "Python",
+    "use": "Used to perform Multiple Linear Regression and generate the two profit predictions."
+   },
+   {
+    "name": "Power BI",
+    "use": "Used to build the dashboard, compare performance across states and study the relationships between spending and profit."
+   }
+  ],
+  "stats": [
+   {
+    "v": "50",
+    "l": "startups analysed"
+   },
+   {
+    "v": "95.07%",
+    "l": "regression R-squared"
+   },
+   {
+    "v": "$5.60M",
+    "l": "total profit"
+   },
+   {
+    "v": "$112.01K",
+    "l": "average profit per startup"
+   }
+  ],
+  "preview": {
+   "src": "assets/projects/profit-analysis/profit-dashboard.png",
+   "alt": "Profit Analysis Power BI dashboard",
+   "pos": "top left"
+  },
+  "overview": "This project studies data from 50 startups in New York, California and Florida to see how R&D, Administration and Marketing spending relate to profit. Profit is compared across the three states, and a Multiple Linear Regression model is used to estimate profit for two sets of spending values supplied in the brief. The results are presented in a Power BI dashboard with practical recommendations on R&D investment, administrative costs and marketing effectiveness.",
+  "objective": {
+   "intro": "The project brief asked for startup data to be retrieved from the database, the three spending areas to be studied against profit, profit to be predicted for two given records, and the results to be visualised. This translated into six objectives:",
+   "items": [
+    "Understand the relationship between R&D spending and profit.",
+    "Examine the relationship between Administration spending and profit.",
+    "Examine the relationship between Marketing spending and profit.",
+    "Compare total profit across the three states.",
+    "Apply Multiple Linear Regression and predict profit for the two input records.",
+    "Present the findings and practical recommendations using visualisations."
+   ]
+  },
+  "dataset": {
+   "facts": [
+    {
+     "k": "Records",
+     "v": "50 startup companies"
+    },
+    {
+     "k": "Locations",
+     "v": "New York, California and Florida"
+    },
+    {
+     "k": "Input variables",
+     "v": "R&D Spend, Administration Spend and Marketing Spend"
+    },
+    {
+     "k": "Outcome variable",
+     "v": "Profit"
+    },
+    {
+     "k": "Source",
+     "v": "SQL database provided for the project"
+    }
+   ]
+  },
+  "prep": [
+   "Retrieved the 50-record startup dataset from the SQL database provided for the project.",
+   "Used R&D, Administration and Marketing spend as the three input variables and Profit as the outcome variable.",
+   "Used the State field to compare total profit and average R&D spend across New York, California and Florida."
+  ],
+  "method": {
+   "steps": [
+    {
+     "t": "Retrieve the data",
+     "d": "Access the startup dataset from the provided database using MySQL."
+    },
+    {
+     "t": "Explore in Power BI",
+     "d": "Build summary cards, total profit by state, profit share, average R&D spend by state, and scatter plots of each spending area against profit (six visualisations)."
+    },
+    {
+     "t": "Fit the regression model",
+     "d": "Use Python to run Multiple Linear Regression with all three spending variables at the same time, instead of looking at each one separately."
+    },
+    {
+     "t": "Predict profit",
+     "d": "Enter the two spending combinations given in the brief into the model to obtain a profit estimate for each."
+    },
+    {
+     "t": "Interpret and recommend",
+     "d": "Compare the scatter-plot patterns with the model coefficients and turn the observations into recommendations."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Regression results",
+     "head": [
+      "Measure",
+      "Result",
+      "Interpretation"
+     ],
+     "rows": [
+      [
+       "R&D Spending coefficient",
+       "0.8057",
+       "Positive and the largest of the three coefficients."
+      ],
+      [
+       "Administration Spending coefficient",
+       "-0.0268",
+       "Negative in this fitted model, holding the other variables constant."
+      ],
+      [
+       "Marketing Spending coefficient",
+       "0.0272",
+       "Positive in this fitted model, holding the other variables constant."
+      ],
+      [
+       "R-squared",
+       "95.07%",
+       "Share of profit variation explained within the dataset used to fit the model."
+      ]
+     ]
+    },
+    {
+     "title": "Predictions for the two supplied records",
+     "head": [
+      "Record",
+      "R&D Spend",
+      "Administration Spend",
+      "Marketing Spend",
+      "Predicted profit"
+     ],
+     "rows": [
+      [
+       "Company 1",
+       "$21,892.92",
+       "$81,910.77",
+       "$164,270.70",
+       "$70,037.90"
+      ],
+      [
+       "Company 2",
+       "$23,940.93",
+       "$96,489.63",
+       "$137,001.10",
+       "$70,554.57"
+      ]
+     ],
+     "caption": "These are model estimates, not confirmed profit figures for either company."
+    }
+   ]
+  },
+  "gallery": [
+   {
+    "src": "assets/projects/profit-analysis/profit-dashboard.png",
+    "caption": "Profit Analysis Power BI dashboard",
+    "sub": "Summary cards, profit by state, profit share, average R&D by state and three scatter plots against profit"
+   },
+   {
+    "src": "assets/projects/profit-analysis/profit-slide-regression.jpg",
+    "caption": "Presentation slide · Regression model results and predictions"
+   }
+  ],
+  "findings": {
+   "cards": [
+    {
+     "v": "$5.60M",
+     "l": "total profit across 50 startups"
+    },
+    {
+     "v": "$3.69M",
+     "l": "total R&D spend"
+    },
+    {
+     "v": "0.8057",
+     "l": "R&D coefficient, the largest in the model"
+    },
+    {
+     "v": "$70.04K / $70.55K",
+     "l": "predicted profit, Company 1 / Company 2"
+    }
+   ],
+   "bullets": [
+    "New York recorded the highest total profit (about $1.93M), followed by Florida (about $1.90M) and California (about $1.77M); the gap between states is fairly small.",
+    "Florida had the highest average R&D spending, followed by New York and California.",
+    "R&D spending showed the clearest positive relationship with profit, matching its positive regression coefficient.",
+    "Marketing spending also showed a positive pattern, but the points were more spread out than for R&D.",
+    "Administration spending showed no clear linear pattern with profit in the scatter plot, and has a negative coefficient (-0.0268) in the model."
+   ],
+   "bars": [
+    {
+     "title": "Total profit by state (share of total)",
+     "items": [
+      {
+       "l": "New York",
+       "v": 1.93,
+       "d": "$1.93M · 34.53%"
+      },
+      {
+       "l": "Florida",
+       "v": 1.9,
+       "d": "$1.90M · 33.93%"
+      },
+      {
+       "l": "California",
+       "v": 1.77,
+       "d": "$1.77M · 31.54%"
+      }
+     ]
+    }
+   ]
+  },
+  "business": {
+   "intro": "Recommendations drawn from the analysis (observations from the 50 records analysed; each startup would still need to consider its own situation):",
+   "items": [
+    {
+     "t": "R&D investment",
+     "d": "R&D had the clearest positive relationship with profit. Review which R&D projects contribute to product or service development and set clear goals to track their progress."
+    },
+    {
+     "t": "Administrative expenses",
+     "d": "The model gave Administration a negative coefficient while the scatter plot showed no clear pattern. Review these costs for efficiency while keeping the support functions the business needs."
+    },
+    {
+     "t": "Marketing effectiveness",
+     "d": "Marketing had a positive coefficient but a more scattered chart. Compare campaign spending with results and give more attention to the activities that perform well."
+    },
+    {
+     "t": "Data-driven planning",
+     "d": "Use the dashboard and regression estimates as supporting information when reviewing budgets, alongside business conditions and updated figures."
+    }
+   ],
+   "limits": [
+    "Only 50 startup records from three states are used, so the results may not apply to every startup or industry.",
+    "The patterns and coefficients show relationships in this dataset, not cause and effect.",
+    "No separate test-set evaluation or additional diagnostic checks were carried out, so the two predicted profits are estimates rather than actual results."
+   ]
+  },
+  "resources": [
+   {
+    "label": "Profit Analysis Report",
+    "file": "assets/docs/profit-analysis/Profit_Analysis_Report.docx",
+    "kind": "DOC",
+    "meta": "Word report · 40 KB"
+   },
+   {
+    "label": "Profit Analysis Presentation",
+    "file": "assets/docs/profit-analysis/Profit_Analysis_Presentation.pptx",
+    "kind": "PPT",
+    "meta": "6 slides · 106 KB"
+   }
+  ]
+ },
+ {
+  "id": "imdb-sql",
+  "title": "IMDb Movies SQL Analysis",
+  "subtitle": "13 SQL tasks · MySQL",
+  "kind": "SQL",
+  "card": "Thirteen MySQL tasks on movies and directors: filtering, ranking, joins, grouping and aggregation, with every output captured and interpreted into business insights.",
+  "tools": [
+   {
+    "name": "MySQL",
+    "use": "The relational database that stores the directors and movies tables in project_movie_database."
+   },
+   {
+    "name": "MySQL Workbench",
+    "use": "SQL editor used to write and run the queries and to check the Result Grid; also used for the output screenshots."
+   },
+   {
+    "name": "SQL file",
+    "use": "All queries are saved in one file, IMDB_Movie_Project.sql."
+   }
+  ],
+  "stats": [
+   {
+    "v": "13",
+    "l": "SQL tasks completed"
+   },
+   {
+    "v": "2",
+    "l": "tables: directors and movies"
+   },
+   {
+    "v": "47",
+    "l": "movies in the dataset"
+   },
+   {
+    "v": "150",
+    "l": "directors with gender value 1 (female)"
+   }
+  ],
+  "preview": {
+   "src": "assets/projects/imdb-sql/task-01.png",
+   "alt": "MySQL Workbench result grid of the movies table",
+   "pos": "top left"
+  },
+  "overview": "This project works with the IMDb Movies dataset stored in a MySQL database named project_movie_database, which has two tables: directors and movies. Thirteen assigned tasks were solved with SQL queries written and run in MySQL Workbench, using filtering, sorting, grouping, aggregate functions and joins wherever the task needed them. Every query is saved in one SQL file, and the output of every task was captured and explained.",
+  "objective": {
+   "intro": "The objectives of the project were:",
+   "items": [
+    "View and understand the data in the movies and directors tables.",
+    "Count records using the COUNT function.",
+    "Filter records using WHERE, IN and LIKE.",
+    "Sort records and pick the top results using ORDER BY and LIMIT.",
+    "Find a particular row using OFFSET (the 10th female director).",
+    "Combine the two tables using JOIN and LEFT JOIN.",
+    "Group records and calculate counts and totals using GROUP BY, COUNT and SUM."
+   ]
+  },
+  "dataset": {
+   "facts": [
+    {
+     "k": "Database",
+     "v": "project_movie_database"
+    },
+    {
+     "k": "Movies",
+     "v": "47 movies"
+    },
+    {
+     "k": "Gender codes",
+     "v": "1 = female, 0 or 2 = male"
+    },
+    {
+     "k": "Link between tables",
+     "v": "movies.director_id = directors.id"
+    }
+   ],
+   "table": {
+    "head": [
+     "Table",
+     "Columns"
+    ],
+    "rows": [
+     [
+      "directors",
+      "name, id, gender, uid, department"
+     ],
+     [
+      "movies",
+      "id, original_title, budget, popularity, release_date, revenue, title, vote_average, vote_count, overview, tagline, uid, director_id"
+     ]
+    ]
+   }
+  },
+  "prep": [
+   "Selected the database with the USE statement and listed its tables with SHOW TABLES.",
+   "Inspected both tables with SELECT * … LIMIT 10 and DESCRIBE before writing the task queries.",
+   "Used IS NOT NULL to ignore missing vote averages in Task 10.",
+   "Used LEFT JOIN in Task 11 so that a director still appears even if no movie is linked.",
+   "Ran extra validation queries (LIKE '%Brenda%', an inner join on director id 4801 and SELECT * FROM movies WHERE director_id = 4801) to check the Task 11 result.",
+   "Only SELECT queries were used; the tables were not changed."
+  ],
+  "method": {
+   "steps": [
+    {
+     "t": "Explore the data",
+     "d": "View and describe both tables to understand their structure (Tasks 1–2)."
+    },
+    {
+     "t": "Count and filter",
+     "d": "COUNT for movies and female directors; WHERE with IN and LIKE to find specific directors (Tasks 3–6)."
+    },
+    {
+     "t": "Sort and rank",
+     "d": "ORDER BY with LIMIT and OFFSET for the 10th female director, most popular movies, highest revenue and best vote average since 2000 (Tasks 7–10)."
+    },
+    {
+     "t": "Join the tables",
+     "d": "LEFT JOIN directors to movies on the director id to find Brenda Chapman's movies and to check for missing links (Task 11)."
+    },
+    {
+     "t": "Group and aggregate",
+     "d": "GROUP BY with COUNT and SUM to find the director with the most movies and the highest total revenue (Tasks 12–13)."
+    },
+    {
+     "t": "Interpret",
+     "d": "Explain each result and turn the outputs into business insights."
+    }
+   ],
+   "tables": [
+    {
+     "title": "SQL concepts used",
+     "head": [
+      "Concept",
+      "How it was used",
+      "Tasks"
+     ],
+     "rows": [
+      [
+       "SELECT / SELECT *",
+       "Display columns or all columns of a table",
+       "1, 2, 4, 5, 7"
+      ],
+      [
+       "COUNT()",
+       "Count the rows of a table",
+       "3, 6, 12"
+      ],
+      [
+       "WHERE",
+       "Filter rows using a condition",
+       "4, 5, 6, 7, 10, 11"
+      ],
+      [
+       "IN",
+       "Match a column against a list of values",
+       "4"
+      ],
+      [
+       "LIKE with %",
+       "Find names that start with a given letter",
+       "5"
+      ],
+      [
+       "ORDER BY (ASC / DESC)",
+       "Sort the results",
+       "7, 8, 9, 10, 12, 13"
+      ],
+      [
+       "LIMIT and OFFSET",
+       "Keep the top rows, or skip rows",
+       "7, 8, 9, 10, 12, 13"
+      ],
+      [
+       "Alias (AS)",
+       "Give a clear name to a column in the output",
+       "3, 6, 11, 12, 13"
+      ],
+      [
+       "IS NOT NULL",
+       "Ignore missing vote averages",
+       "10"
+      ],
+      [
+       "JOIN / LEFT JOIN",
+       "Combine the directors and movies tables",
+       "11, 12, 13"
+      ],
+      [
+       "GROUP BY",
+       "Group the movies of each director",
+       "12, 13"
+      ],
+      [
+       "SUM()",
+       "Add up the revenue of each director",
+       "13"
+      ]
+     ]
+    }
+   ]
+  },
+  "codeTitle": "SQL queries",
+  "code": [
+   {
+    "label": "Task 1 · All movies",
+    "lang": "sql",
+    "code": "select * from movies;",
+    "result": "Movie records displayed; first rows are Avatar, Pirates of the Caribbean: At World's End, Spectre and The Dark Knight Rises."
+   },
+   {
+    "label": "Task 2 · All directors",
+    "lang": "sql",
+    "code": "select * from directors;",
+    "result": "Director records displayed; first rows are James Cameron (4762), Gore Verbinski (4763), Sam Mendes (4764) and Christopher Nolan (4765)."
+   },
+   {
+    "label": "Task 3 · Movie count",
+    "lang": "sql",
+    "code": "select count(*) as Total_movie from movies;",
+    "result": "Total_movie = 47"
+   },
+   {
+    "label": "Task 4 · Three directors",
+    "lang": "sql",
+    "code": "SELECT *\nFROM directors\nWHERE name IN ('James Cameron', 'Luc Besson', 'John Woo');",
+    "result": "Three rows returned: James Cameron (4762), John Woo (4893) and Luc Besson (4949)."
+   },
+   {
+    "label": "Task 5 · Names starting with S",
+    "lang": "sql",
+    "code": "SELECT *\nFROM directors\nWHERE name like 'S%';",
+    "result": "Directors whose names start with S were listed (16 rows visible in the screenshot, e.g. Sam Mendes, Sam Raimi, Steven Spielberg)."
+   },
+   {
+    "label": "Task 6 · Female directors",
+    "lang": "sql",
+    "code": "select count(*) as female_directors from directors where Gender = 1 ;",
+    "result": "female_directors = 150"
+   },
+   {
+    "label": "Task 7 · 10th female director",
+    "lang": "sql",
+    "code": "select * from directors where Gender = 1 order by id asc limit 1 offset 9 ;",
+    "result": "Angelina Jolie (id 5086)"
+   },
+   {
+    "label": "Task 8 · Most popular movies",
+    "lang": "sql",
+    "code": "select\n title,\n popularity\nfrom movies\norder by popularity desc\nlimit 3 ;",
+    "result": "Jurassic World (418), Captain America: Civil War (198), Avatar (150)"
+   },
+   {
+    "label": "Task 9 · Most bankable movies",
+    "lang": "sql",
+    "code": "select\n title,\n budget,\n revenue\nfrom movies\norder by revenue desc\nlimit 3;",
+    "result": "Avatar (revenue 2787965087), Titanic (1845034188), The Avengers (1519557910)"
+   },
+   {
+    "label": "Task 10 · Best vote since 2000",
+    "lang": "sql",
+    "code": "SELECT\n    title,\n    release_date,\n    vote_average,\n    vote_count\nFROM movies\nWHERE release_date >= '2000-01-01'\n  AND vote_average IS NOT NULL\nORDER BY vote_average DESC, vote_count DESC\nLIMIT 1;",
+    "result": "The Dark Knight Rises · 2012-07-16 · vote_average 7.6 · vote_count 9106"
+   },
+   {
+    "label": "Task 11 · Brenda Chapman",
+    "lang": "sql",
+    "code": "SELECT\n    d.id,\n    d.name AS director_name,\n    m.title as movie_name\nFROM directors d\nleft join movies m\n    ON d.id = m.director_id \nWHERE d.name = 'Brenda Chapman';",
+    "result": "id 4801 · Brenda Chapman · movie_name NULL (no movie linked in the movies table)"
+   },
+   {
+    "label": "Task 12 · Director with most movies",
+    "lang": "sql",
+    "code": "SELECT\n    d.name AS director_name,\n    COUNT(m.id) AS total_movies\nFROM directors d\nJOIN movies m\n    ON d.id = m.director_id\nGROUP BY d.id, d.name\nORDER BY total_movies DESC\nLIMIT 1;",
+    "result": "Gore Verbinski · total_movies = 3"
+   },
+   {
+    "label": "Task 13 · Most bankable director",
+    "lang": "sql",
+    "code": "SELECT\n    d.name AS director_name,\n    SUM(m.revenue) AS total_revenue\nFROM directors d\nJOIN movies m\n    ON d.id = m.director_id\nGROUP BY d.id, d.name\nORDER BY total_revenue DESC\nLIMIT 1;",
+    "result": "James Cameron · total_revenue = 4632999275"
+   },
+   {
+    "label": "Validation queries (Task 11)",
+    "lang": "sql",
+    "code": "select id, name from directors where name  like'%Brenda%';\n\nSELECT\n    m.title,\n    d.name AS director_name\nFROM movies m\nJOIN directors d\n    ON m.director_id = d.id\nWHERE d.id = 4801;\n\nselect * from movies where director_id = 4801;\nSELECT DISTINCT director_id\nFROM movies\nORDER BY director_id;",
+    "note": "Extra checks saved in the SQL file to confirm that no movie is linked to Brenda Chapman (director id 4801)."
+   }
+  ],
+  "codeNote": "Queries are shown exactly as saved in IMDB_Movie_Project.sql, together with the output recorded for each task.",
+  "gallery": [
+   {
+    "src": "assets/projects/imdb-sql/task-01.png",
+    "caption": "Task 1 · Get all data about movies",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-02.png",
+    "caption": "Task 2 · Get all data about directors",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-03.png",
+    "caption": "Task 3 · Check how many movies are present",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-04.png",
+    "caption": "Task 4 · Find three directors: James Cameron, Luc Besson and John Woo",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-05.png",
+    "caption": "Task 5 · Find all directors whose name starts with S",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-06.png",
+    "caption": "Task 6 · Count the female directors",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-07.png",
+    "caption": "Task 7 · Find the 10th female director",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-08.png",
+    "caption": "Task 8 · Find the 3 most popular movies",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-09.png",
+    "caption": "Task 9 · Find the 3 most bankable movies",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-10.png",
+    "caption": "Task 10 · Find the highest average vote since 1 January 2000",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-11.png",
+    "caption": "Task 11 · Find the movies directed by Brenda Chapman",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-12.png",
+    "caption": "Task 12 · Find the director who made the most movies",
+    "sub": "MySQL Workbench output"
+   },
+   {
+    "src": "assets/projects/imdb-sql/task-13.png",
+    "caption": "Task 13 · Find the most bankable director",
+    "sub": "MySQL Workbench output"
+   }
+  ],
+  "findings": {
+   "cards": [
+    {
+     "v": "47",
+     "l": "movies in the movies table"
+    },
+    {
+     "v": "Avatar",
+     "l": "highest revenue (2787965087)"
+    },
+    {
+     "v": "7.6",
+     "l": "best average vote since 2000: The Dark Knight Rises"
+    },
+    {
+     "v": "James Cameron",
+     "l": "highest total revenue (4632999275)"
+    }
+   ],
+   "bullets": [
+    "150 directors have gender value 1 (female); the 10th female director when sorted by id is Angelina Jolie (id 5086).",
+    "Jurassic World is the most popular movie by popularity value (418), well ahead of Captain America: Civil War (198) and Avatar (150).",
+    "The top three movies by revenue are Avatar, Titanic and The Avengers; Avatar also appears in the top three by popularity.",
+    "Among movies released since 1 January 2000, The Dark Knight Rises has the highest average vote (7.6, from 9,106 votes).",
+    "Brenda Chapman is in the directors table (id 4801), but the LEFT JOIN returned NULL for the movie name: no movie is linked to her in the movies table.",
+    "Gore Verbinski is the director returned with the most movies (3), while James Cameron has the highest total revenue."
+   ],
+   "bars": [
+    {
+     "title": "Top 3 movies by revenue",
+     "items": [
+      {
+       "l": "Avatar",
+       "v": 2787965087,
+       "d": "2,787,965,087"
+      },
+      {
+       "l": "Titanic",
+       "v": 1845034188,
+       "d": "1,845,034,188"
+      },
+      {
+       "l": "The Avengers",
+       "v": 1519557910,
+       "d": "1,519,557,910"
+      }
+     ]
+    },
+    {
+     "title": "Top 3 movies by popularity",
+     "items": [
+      {
+       "l": "Jurassic World",
+       "v": 418,
+       "d": "418"
+      },
+      {
+       "l": "Captain America: Civil War",
+       "v": 198,
+       "d": "198"
+      },
+      {
+       "l": "Avatar",
+       "v": 150,
+       "d": "150"
+      }
+     ]
+    }
+   ]
+  },
+  "business": {
+   "intro": "Insights for movie-business analysis, based on the query results:",
+   "items": [
+    {
+     "t": "Compare popularity and revenue together",
+     "d": "Jurassic World is the most popular movie while Avatar has the highest revenue, so a popular movie is not automatically the highest-revenue one."
+    },
+    {
+     "t": "Use revenue carefully",
+     "d": "Avatar, Titanic and The Avengers lead on revenue, but these figures do not represent profit because budgets were not deducted."
+    },
+    {
+     "t": "Review directors using both measures",
+     "d": "Gore Verbinski has the most movies (3) while James Cameron has the highest total revenue (4,632,999,275) among the directors returned."
+    },
+    {
+     "t": "Check missing links before reporting",
+     "d": "Brenda Chapman has no linked movie in the movies table, a data-quality point to verify before using director-level reports."
+    }
+   ],
+   "limits": [
+    "Revenue was used to decide which movie or director is 'bankable'; profit (revenue minus budget) was not calculated.",
+    "Tasks 12 and 13 use LIMIT 1, so ties between directors were not checked.",
+    "All insights apply only to the 47 movies and records in this project dataset, not to the movie industry as a whole."
+   ]
+  },
+  "resources": [
+   {
+    "label": "IMDb Movies SQL Project Report",
+    "file": "assets/docs/imdb-sql/IMDB_Movies_SQL_Report.pdf",
+    "kind": "PDF",
+    "meta": "Detailed report with all 13 tasks · 1.6 MB"
+   },
+   {
+    "label": "Project Presentation",
+    "file": "assets/docs/imdb-sql/IMDB_Movies_SQL_Presentation.pptx",
+    "kind": "PPT",
+    "meta": "13 slides · 383 KB"
+   },
+   {
+    "label": "IMDB_Movie_Project.sql",
+    "file": "assets/docs/imdb-sql/IMDB_Movie_Project.sql",
+    "kind": "SQL",
+    "meta": "All queries · 2 KB"
+   },
+   {
+    "label": "Report (Word version)",
+    "file": "assets/docs/imdb-sql/IMDB_Movies_SQL_Report.docx",
+    "kind": "DOC",
+    "meta": "Editable copy · 2.2 MB"
+   }
+  ]
+ },
+ {
+  "id": "customer-segmentation",
+  "title": "Customer Segmentation",
+  "subtitle": "Client Project · CDACL-002",
+  "kind": "Python",
+  "card": "Statistical testing and K-Means clustering of 3,900 U.S. shopping customers into four actionable segments defined by how customers are treated with promotions.",
+  "tools": [
+   {
+    "name": "Python",
+    "use": "Language used for the full analysis, written as a notebook that runs top to bottom."
+   },
+   {
+    "name": "Google Colab",
+    "use": "Notebook environment the analysis was developed for; the script also runs in any Python 3 environment."
+   },
+   {
+    "name": "pandas & NumPy",
+    "use": "Data loading, quality checks, feature engineering and segment summaries."
+   },
+   {
+    "name": "SciPy",
+    "use": "t-tests, ANOVA, chi-square tests and association measures."
+   },
+   {
+    "name": "scikit-learn",
+    "use": "K-Means clustering, silhouette score, Adjusted Rand Index stability and a random-forest cross-check."
+   },
+   {
+    "name": "Matplotlib",
+    "use": "Elbow, silhouette and stability charts used to choose K."
+   }
+  ],
+  "stats": [
+   {
+    "v": "3,900",
+    "l": "customers across 50 U.S. states"
+   },
+   {
+    "v": "4",
+    "l": "customer segments (K = 4)"
+   },
+   {
+    "v": "0.191",
+    "l": "silhouette score at K = 4"
+   },
+   {
+    "v": "0.95",
+    "l": "stability across seeds (ARI)"
+   }
+  ],
+  "preview": {
+   "src": "assets/projects/customer-segmentation/cs-slide-segments.jpg",
+   "alt": "Four customer segments slide",
+   "pos": "top center"
+  },
+  "overview": "This project analyses the spending behaviour of 3,900 customers in a U.S. shopping trends dataset. It tests how discounts, age, season and location relate to purchase value, and groups customers into segments that a retailer can act on. Three findings drive the recommendations: discounts do not lift spend, age does not change purchase size, and four stable segments are defined by gender, subscription and discount rather than by how much customers spend.",
+  "objective": {
+   "intro": "The analysis was organised around three business questions:",
+   "items": [
+    "Do discounts increase spending, and in which categories and seasons should they be used?",
+    "Do age, season and location change how much customers spend by card?",
+    "Which customer segments exist, and what drives them?"
+   ]
+  },
+  "dataset": {
+   "facts": [
+    {
+     "k": "Records",
+     "v": "3,900 customer purchase records"
+    },
+    {
+     "k": "Attributes",
+     "v": "19"
+    },
+    {
+     "k": "Coverage",
+     "v": "All 50 U.S. states"
+    },
+    {
+     "k": "Total purchase value",
+     "v": "$233,081, of which $133,670 was purchased without a discount"
+    },
+    {
+     "k": "Attributes include",
+     "v": "Age, gender, item purchased, category, purchase amount, season, location, review rating, subscription status, discount applied, promo code used, payment method and purchase frequency"
+    }
+   ]
+  },
+  "prep": [
+   "Validation found 3,900 records with no missing values, no duplicate customer IDs and no invalid values, so no records had to be removed.",
+   "Promo code used always agrees with discount applied, so the two are treated as one signal (the promo code field is left out of clustering).",
+   "Card spend is defined as credit plus debit card payments; cards account for 34% of purchases ($79,685).",
+   "Purchase frequency was converted into purchases per year (log-transformed for clustering) so that it can be compared numerically.",
+   "Gender, subscription status and discount applied were encoded as 0/1 flags, and all clustering features were standardised so each carries the same weight."
+  ],
+  "method": {
+   "steps": [
+    {
+     "t": "Validate the data",
+     "d": "Check records, attributes, missing values, duplicate IDs and geographic coverage."
+    },
+    {
+     "t": "Test what influences purchase value",
+     "d": "t-test for two groups, ANOVA for three or more groups, chi-square for categorical relationships, all at the 5% level, with effect size reported for significant results."
+    },
+    {
+     "t": "Choose the number of segments",
+     "d": "Compare K = 2 to 7 using the elbow (WCSS), the silhouette score and stability (Adjusted Rand Index across five random seeds)."
+    },
+    {
+     "t": "Build the four segments",
+     "d": "Fit K-Means with K = 4 and name each cluster from its actual profile (majority gender, subscription and discount)."
+    },
+    {
+     "t": "Explain the drivers",
+     "d": "Measure the association of every variable with the segment label, then use a random forest on the leading variables as a consistency check."
+    },
+    {
+     "t": "Recommend",
+     "d": "Turn each segment's profile into a campaign objective and a validation plan."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Statistical test outcomes",
+     "head": [
+      "Measure",
+      "Result",
+      "Test outcome"
+     ],
+     "rows": [
+      [
+       "Average purchase, discounted vs full price",
+       "$59.28 vs $60.13",
+       "p = 0.27 (no difference)"
+      ],
+      [
+       "Discount rate across categories",
+       "42–44% in every category",
+       "p = 0.75 (no difference)"
+      ],
+      [
+       "Average rating, discounted vs full price",
+       "3.74 vs 3.76",
+       "p = 0.44 (no difference)"
+      ],
+      [
+       "Average card purchase by age group",
+       "$58–62 in every group",
+       "p = 0.55 (no difference)"
+      ],
+      [
+       "Average purchase by season",
+       "Fall $61.56 vs Summer $58.41",
+       "p = 0.011 (significant, effect size 0.13)"
+      ],
+      [
+       "Average purchase by region",
+       "$58–61",
+       "p = 0.173 (no difference)"
+      ]
+     ]
+    },
+    {
+     "title": "Choosing K (output of the notebook)",
+     "head": [
+      "K",
+      "Silhouette",
+      "Stability (ARI vs first seed)"
+     ],
+     "rows": [
+      [
+       "2",
+       "0.224",
+       "1.000"
+      ],
+      [
+       "3",
+       "0.195",
+       "1.000"
+      ],
+      [
+       "4  (chosen)",
+       "0.191",
+       "0.946"
+      ],
+      [
+       "5",
+       "0.170",
+       "0.747"
+      ],
+      [
+       "6",
+       "0.165",
+       "0.666"
+      ],
+      [
+       "7",
+       "0.146",
+       "0.664"
+      ]
+     ],
+     "caption": "K = 2 scores highest but the brief needs three or more groups; K = 3 and K = 4 are nearly tied; stability drops from K = 5."
+    }
+   ]
+  },
+  "codeTitle": "Python analysis",
+  "code": [
+   {
+    "label": "Feature engineering",
+    "lang": "python",
+    "code": "PURCHASES_PER_YEAR = {\n    \"Weekly\": 52, \"Bi-Weekly\": 26, \"Fortnightly\": 26, \"Monthly\": 12,\n    \"Quarterly\": 4, \"Every 3 Months\": 4, \"Annually\": 1,\n}\nunmapped = set(df[\"Frequency_of_Purchases\"].unique()) - set(PURCHASES_PER_YEAR)\nassert not unmapped, f\"Unmapped frequency labels: {unmapped}\"\n\ndf[\"Purchases_Per_Year\"] = df[\"Frequency_of_Purchases\"].map(PURCHASES_PER_YEAR)\ndf[\"Log_Purchases_Per_Year\"] = np.log(df[\"Purchases_Per_Year\"])\ndf[\"Is_Male\"] = (df[\"Gender\"] == \"Male\").astype(int)\ndf[\"Is_Subscribed\"] = (df[\"Subscription_Status\"] == \"Yes\").astype(int)\ndf[\"Is_Discounted\"] = (df[\"Discount_Applied\"] == \"Yes\").astype(int)\n\nFEATURES = [\"Age\", \"Purchase_Amount_USD\", \"Review_Rating\", \"Previous_Purchases\",\n            \"Log_Purchases_Per_Year\", \"Is_Male\", \"Is_Subscribed\", \"Is_Discounted\"]\nassert df[FEATURES].notna().all().all(), \"Missing values in clustering features\"\n\nX = StandardScaler().fit_transform(df[FEATURES])\nprint(\"Clustering matrix shape:\", X.shape, \"(all\", len(df), \"records are used)\")",
+    "note": "Excerpt from the final notebook (customer_segmentation.py)."
+   },
+   {
+    "label": "Choosing K",
+    "lang": "python",
+    "code": "k_rows, fitted = [], {}\nfor k in range(2, 8):\n    km = KMeans(n_clusters=k, random_state=RANDOM_STATE, n_init=10).fit(X)\n    seed_labels = [KMeans(n_clusters=k, random_state=s, n_init=10).fit_predict(X) for s in STABILITY_SEEDS]\n    ari_vs_first = np.mean([adjusted_rand_score(seed_labels[0], l) for l in seed_labels[1:]])\n    ari_pairwise = np.mean([adjusted_rand_score(seed_labels[i], seed_labels[j])\n                            for i in range(len(seed_labels)) for j in range(i + 1, len(seed_labels))])\n    k_rows.append({\"K\": k, \"WCSS (inertia)\": km.inertia_,\n                   \"Silhouette\": silhouette_score(X, km.labels_),\n                   \"ARI vs first seed\": ari_vs_first, \"ARI mean pairwise\": ari_pairwise})\nk_table = pd.DataFrame(k_rows).set_index(\"K\")\nprint(k_table.round(3))",
+    "result": "K=4: silhouette 0.191, stability 0.946 · K=5: silhouette 0.170, stability 0.747"
+   },
+   {
+    "label": "Final K-Means model",
+    "lang": "python",
+    "code": "K = 4\nkmeans = KMeans(n_clusters=K, random_state=RANDOM_STATE, n_init=10)\ndf[\"Cluster\"] = kmeans.fit_predict(X)\n\nn_clusters_found = df[\"Cluster\"].nunique()\nprint(\"Number of clusters produced by K-Means:\", n_clusters_found)\nassert n_clusters_found == 4, \"K-Means did not return four clusters\"\nprint(\"Records clustered:\", int(df[\"Cluster\"].notna().sum()), \"of\", len(df))\nprint(\"\\nCustomers per cluster:\")\nprint(df[\"Cluster\"].value_counts().sort_index())\n\nsil_k4 = silhouette_score(X, df[\"Cluster\"])\nprint(f\"\\nSilhouette score (K=4): {sil_k4:.3f}\")",
+    "result": "Number of clusters produced by K-Means: 4 · Records clustered: 3900 of 3900 · Silhouette score (K=4): 0.191"
+   },
+   {
+    "label": "Naming the segments",
+    "lang": "python",
+    "code": "def name_cluster(g):\n    female = (g[\"Gender\"] == \"Female\").mean()\n    subscribed = (g[\"Subscription_Status\"] == \"Yes\").mean()\n    discounted = (g[\"Discount_Applied\"] == \"Yes\").mean()\n    if female >= 0.5:\n        return \"Women Full-Price Shoppers\"\n    if subscribed >= 0.5:\n        return \"Subscribed Deal Members\"\n    if discounted >= 0.5:\n        return \"Discount-Led Non-Subscribers\"\n    return \"Full-Price Male Non-Subscribers\"\n\ncluster_names = {c: name_cluster(g) for c, g in df.groupby(\"Cluster\")}\nassert len(set(cluster_names.values())) == 4, \"Cluster profiles do not give four distinct segments\"\ndf[\"Segment\"] = df[\"Cluster\"].map(cluster_names)",
+    "note": "Segment names come from each cluster's actual profile, not from values copied from the documents."
+   }
+  ],
+  "codeNote": "The notebook also compares the actual output with the figures in the report and presentation, and flags any value that cannot be reproduced from the dataset.",
+  "gallery": [
+   {
+    "src": "assets/projects/customer-segmentation/cs-slide-segments.jpg",
+    "caption": "Presentation slide · The four segments",
+    "sub": "Customers, share of customers and revenue, average purchase and profile"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-1.png",
+    "caption": "Figure 1 · Average purchase, full price vs discounted, by category"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-2.png",
+    "caption": "Figure 2 · Seasonal spending index by category",
+    "sub": "% versus each category's seasonal average"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-3.png",
+    "caption": "Figure 3 · Total card spend and average card purchase by age group"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-4.png",
+    "caption": "Figure 4 · Average purchase by season with 95% confidence intervals"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-5.png",
+    "caption": "Figure 5 · Card spend by U.S. region, and top 5 and bottom 5 states by total spend"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-6.png",
+    "caption": "Figure 6 · Elbow, silhouette and stability by number of clusters (K)"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-figure-7.png",
+    "caption": "Figure 7 · Association of each variable with the segments"
+   },
+   {
+    "src": "assets/projects/customer-segmentation/cs-slide-campaigns.jpg",
+    "caption": "Presentation slide · Targeted campaigns by segment"
+   }
+  ],
+  "findings": {
+   "cards": [
+    {
+     "v": "43%",
+     "l": "of purchases are discounted in every category"
+    },
+    {
+     "v": "$59.28 vs $60.13",
+     "l": "discounted vs full-price average purchase"
+    },
+    {
+     "v": "$58–62",
+     "l": "average card purchase in every age group"
+    },
+    {
+     "v": "1.00",
+     "l": "association of gender, subscription and discount with the segments"
+    }
+   ],
+   "bullets": [
+    "Discounts do not lift spend or satisfaction; purchases without a discount contributed $133,670 of the $233,081 total.",
+    "Ages 56–70 spend most on cards ($21,549) because they are 28% of customers (27% of card spend), not because they spend more per purchase.",
+    "Season shifts purchase size by only about $3 (Fall $61.56 vs Summer $58.41); the difference is significant but small (effect size 0.13).",
+    "Location changes volume, not purchase size: revenue follows purchase count (r = 0.90 across the 50 states).",
+    "Gender, subscription and discount are the dominant factors (association 1.00); every other variable, including age, spend, season and location, is below 0.12.",
+    "Segment revenue shares match customer shares, so the segments differ in who they are and how they are treated, not in how much they spend."
+   ],
+   "bars": [
+    {
+     "title": "Customers per segment",
+     "items": [
+      {
+       "l": "Women Full-Price Shoppers",
+       "v": 1248,
+       "d": "1,248 · 32% of customers · $60.25 avg"
+      },
+      {
+       "l": "Subscribed Deal Members",
+       "v": 1053,
+       "d": "1,053 · 27% · $59.49 avg"
+      },
+      {
+       "l": "Full-Price Male Non-Subscribers",
+       "v": 975,
+       "d": "975 · 25% · $59.98 avg"
+      },
+      {
+       "l": "Discount-Led Non-Subscribers",
+       "v": 624,
+       "d": "624 · 16% · $58.92 avg"
+      }
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "title": "The four segments",
+     "head": [
+      "Segment",
+      "Customers",
+      "Share (customers / revenue)",
+      "Avg purchase",
+      "Profile"
+     ],
+     "rows": [
+      [
+       "Women Full-Price Shoppers",
+       "1,248",
+       "32% / 32%",
+       "$60.25",
+       "Female, no subscription, never discounted"
+      ],
+      [
+       "Subscribed Deal Members",
+       "1,053",
+       "27% / 27%",
+       "$59.49",
+       "Male, subscribed, always discounted"
+      ],
+      [
+       "Discount-Led Non-Subscribers",
+       "624",
+       "16% / 16%",
+       "$58.92",
+       "Male, no subscription, discounted"
+      ],
+      [
+       "Full-Price Male Non-Subscribers",
+       "975",
+       "25% / 25%",
+       "$59.98",
+       "Male, no subscription, not discounted"
+      ]
+     ],
+     "caption": "The random-forest result (100% using only those three factors) is a consistency check on the defining variables, not independent predictive performance."
+    }
+   ]
+  },
+  "business": {
+   "intro": "The recommended approach is to segment by promotion behaviour and discount selectively.",
+   "items": [
+    {
+     "t": "Outerwear · priority 1",
+     "d": "Smallest category (324 purchases). Spend peaks in Fall (+13.6%), so discount in late Summer and never in the Fall peak."
+    },
+    {
+     "t": "Footwear · priority 2",
+     "d": "Best-rated category. Spend is weakest in Winter (−6.0%), so shift discounts from Fall to Winter and bundle with apparel."
+    },
+    {
+     "t": "Accessories · priority 3",
+     "d": "Spring is the weakest season (−8.3%). Use spend-threshold bundles in Spring instead of flat percentage discounts."
+    },
+    {
+     "t": "Clothing",
+     "d": "Largest category (1,737 purchases), mostly full price. Use a light promotion only in the Summer lull (−11.5%)."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Targeted campaigns",
+     "head": [
+      "Segment",
+      "Objective",
+      "Campaign"
+     ],
+     "rows": [
+      [
+       "Women Full-Price Shoppers",
+       "Protect margin",
+       "Previews, style bundles and loyalty points instead of price cuts; run a small offer test."
+      ],
+      [
+       "Subscribed Deal Members",
+       "Retain, grow basket",
+       "Early access and free shipping; stop stacking promo codes; cross-sell Footwear and Outerwear."
+      ],
+      [
+       "Discount-Led Non-Subscribers",
+       "Convert to membership",
+       "Membership that bundles their discount, with a trial month; push in Winter and Spring."
+      ],
+      [
+       "Full-Price Male Non-Subscribers",
+       "Engage without discounts",
+       "Reviews, content and seasonal reminders; non-price perks such as priority shipping."
+      ]
+     ]
+    }
+   ],
+   "limits": [
+    "No woman is discounted and every subscriber is: it should be confirmed whether this is policy, a data artifact or a fairness issue.",
+    "Behaviour is near-uniform across groups, so differences in purchase size are small.",
+    "The data has no transaction dates and no discount depth, so seasonal timing and discount strength cannot be measured directly.",
+    "With only 60–100 purchases per state, state-level rankings are unreliable."
+   ]
+  },
+  "resources": [
+   {
+    "label": "Customer Segmentation Analysis Report",
+    "file": "assets/docs/customer-segmentation/Customer_Segmentation_Report.docx",
+    "kind": "DOC",
+    "meta": "Word report · 611 KB"
+   },
+   {
+    "label": "Customer Segmentation Presentation",
+    "file": "assets/docs/customer-segmentation/Customer_Segmentation_Presentation.pptx",
+    "kind": "PPT",
+    "meta": "14 slides · 652 KB"
+   },
+   {
+    "label": "Python Notebook (.ipynb)",
+    "file": "assets/docs/customer-segmentation/Customer_Segmentation_Notebook.ipynb",
+    "kind": "IPYNB",
+    "meta": "Runs end to end · 145 KB"
+   },
+   {
+    "label": "Clean Python Script (.py)",
+    "file": "assets/docs/customer-segmentation/customer_segmentation.py",
+    "kind": "PY",
+    "meta": "Same analysis as a script · 29 KB"
+   }
+  ]
+ }
+];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var ICON_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  var ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+
+  var grid = $("#pjGrid"), modal = $("#pjModal"), scroller = $("#pjScroll"),
+      lb = $("#pjLightbox"), lbImg = $("#pjLbImg"), lbCap = $("#pjLbCap");
+  var lastFocus = null, gal = { items: [], i: 0 }, lbOpen = false, codeBlocks = [];
+
+  function img(src, alt) {
+    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-pj-img>';
+  }
+  /* If an image path is wrong, show a visible placeholder (and log it) instead of a broken icon */
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.hasAttribute("data-pj-img")) {
+      if (window.console) console.warn("[Projects] image not found:", t.getAttribute("src"));
+      var d = document.createElement("div");
+      d.className = "pj-missing"; d.textContent = "Image not found: " + t.getAttribute("src");
+      t.replaceWith(d);
+    }
+  }, true);
+
+  function renderCards() {
+    grid.innerHTML = PROJECTS.map(function (p, n) {
+      var chips = p.tools.slice(0, 4).map(function (t) { return '<span class="pj-chip">' + esc(t.name) + '</span>'; }).join("");
+      if (p.tools.length > 4) chips += '<span class="pj-chip pj-more">+' + (p.tools.length - 4) + '</span>';
+      var mini = p.stats.slice(0, 3).map(function (s) { return '<div><b>' + esc(s.v) + '</b><span>' + esc(s.l) + '</span></div>'; }).join("");
+      return '<article class="pj-card" data-id="' + esc(p.id) + '" style="transition-delay:' + (n % 2) * 90 + 'ms">' +
+        '<div class="pj-media">' +
+          '<img src="' + esc(p.preview.src) + '" alt="' + esc(p.preview.alt) + '" style="object-position:' + esc(p.preview.pos || "top center") + '" loading="lazy" decoding="async" data-pj-img>' +
+          '<span class="pj-index">0' + (n + 1) + '</span><span class="pj-kind">' + esc(p.kind) + '</span>' +
+        '</div>' +
+        '<div class="pj-card-body">' +
+          '<p class="pj-card-sub">' + esc(p.subtitle) + '</p>' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          '<p class="pj-card-text">' + esc(p.card) + '</p>' +
+          '<div class="pj-chips">' + chips + '</div>' +
+          '<div class="pj-mini">' + mini + '</div>' +
+          '<button class="pj-cta" type="button" aria-label="View project: ' + esc(p.title) + '">View Project ' + ICON_ARROW + '</button>' +
+        '</div></article>';
+    }).join("");
+
+    var cards = $$(".pj-card", grid);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("pj-in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      cards.forEach(function (c) { io.observe(c); });
+    } else { cards.forEach(function (c) { c.classList.add("pj-in"); }); }
+    cards.forEach(function (c) {
+      c.addEventListener("mousemove", function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        c.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+    grid.addEventListener("click", function (e) {
+      var c = e.target.closest(".pj-card");
+      if (c) open(c.getAttribute("data-id"), e.target.closest(".pj-cta") || c);
+    });
+  }
+
+  function list(items, ordered) {
+    var tag = ordered ? "ol" : "ul";
+    return '<' + tag + ' class="pj-list">' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join("") + '</' + tag + '>';
+  }
+  function table(t) {
+    return '<div class="pj-table-wrap"><table><thead><tr>' + t.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join("") +
+      '</tr></thead><tbody>' + t.rows.map(function (r) {
+        return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>';
+      }).join("") + '</tbody></table></div>' + (t.caption ? '<p class="pj-cap">' + esc(t.caption) + '</p>' : "");
+  }
+  function tables(arr) { return (arr || []).map(function (t) { return (t.title ? '<h4>' + esc(t.title) + '</h4>' : "") + table(t); }).join(""); }
+  function sec(id, title, inner) {
+    return '<div class="pj-sec" id="pj-sec-' + id + '" data-sec="' + id + '"><h3>' + esc(title) + '</h3>' + inner + '</div>';
+  }
+
+  /* tiny syntax highlighter (SQL + Python) */
+  var KW = {
+    sql: "select from where and or in like order by group limit offset join left inner on as count sum desc asc is not null distinct use show tables describe",
+    python: "import from as def return if else elif for in while not and or is None True False assert try except with lambda class"
+  };
+  function highlight(code, lang) {
+    var kw = {}; (KW[lang] || "").split(" ").forEach(function (k) { kw[k] = 1; });
+    var re = lang === "sql"
+      ? /(--[^\n]*)|('(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][\w]*\b)(\s*\()?/g
+      : /(#[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][\w]*\b)(\s*\()?/g;
+    var out = "", last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index));
+      if (m[1]) out += '<span class="t-c">' + esc(m[1]) + '</span>';
+      else if (m[2]) out += '<span class="t-s">' + esc(m[2]) + '</span>';
+      else if (m[3]) out += '<span class="t-n">' + esc(m[3]) + '</span>';
+      else {
+        var w = m[4], isKw = kw[lang === "sql" ? w.toLowerCase() : w];
+        if (isKw) out += '<span class="t-k">' + esc(w) + '</span>' + esc(m[5] || "");
+        else if (m[5]) out += '<span class="t-f">' + esc(w) + '</span>' + esc(m[5]);
+        else out += esc(w);
+      }
+      last = re.lastIndex;
+    }
+    return out + esc(code.slice(last));
+  }
+  function codeView(i) {
+    var c = codeBlocks[i];
+    return '<div class="pj-code"><div class="pj-code-head"><span><b>' + esc(c.label) + '</b> · ' + esc(c.lang === "sql" ? "SQL (MySQL)" : "Python") + '</span>' +
+      '<button class="pj-copy" type="button" data-act="copy">Copy</button></div>' +
+      '<pre tabindex="0"><code>' + highlight(c.code, c.lang) + '</code></pre></div>' +
+      (c.result ? '<div class="pj-result"><b>Output</b>' + esc(c.result) + '</div>' : "") +
+      (c.note ? '<p class="pj-note">' + esc(c.note) + '</p>' : "");
+  }
+
+  function build(p) {
+    var nav = [], html = "";
+    function add(id, label, inner) { nav.push([id, label]); html += inner; }
+
+    var hero =
+      '<div class="pj-hero"><div class="pj-hero-bg" style="background-image:url(\'' + esc(p.preview.src) + '\')"></div>' +
+      '<div class="pj-hero-top"><div>' +
+        '<span class="pj-eyebrow">' + esc(p.subtitle) + '</span>' +
+        '<h2 id="pjModalTitle">' + esc(p.title) + '</h2>' +
+        '<p>' + esc(p.card) + '</p>' +
+        '<div class="pj-chips">' + p.tools.map(function (t) { return '<span class="pj-chip">' + esc(t.name) + '</span>'; }).join("") + '</div>' +
+      '</div><div class="pj-hero-img">' + img(p.preview.src, p.preview.alt) + '</div></div>' +
+      '<div class="pj-stats">' + p.stats.map(function (s) { return '<div class="pj-stat"><b>' + esc(s.v) + '</b><span>' + esc(s.l) + '</span></div>'; }).join("") + '</div></div>';
+
+    add("overview", "Overview", sec("overview", "Project overview", '<p>' + esc(p.overview) + '</p>'));
+    if (p.objective) add("objective", "Objective", sec("objective", "Problem statement & objective",
+      (p.objective.intro ? '<p>' + esc(p.objective.intro) + '</p>' : "") + list(p.objective.items, true)));
+    if (p.dataset) add("dataset", "Dataset", sec("dataset", "Dataset information",
+      '<div class="pj-facts">' + p.dataset.facts.map(function (f) { return '<div class="pj-fact"><span>' + esc(f.k) + '</span><b>' + esc(f.v) + '</b></div>'; }).join("") + '</div>' +
+      (p.dataset.table ? table(p.dataset.table) : "") + (p.dataset.note ? '<p class="pj-cap">' + esc(p.dataset.note) + '</p>' : "")));
+    add("tools", "Tools", sec("tools", "Tools & technologies",
+      '<div class="pj-tools">' + p.tools.map(function (t) { return '<div class="pj-tool"><b>' + esc(t.name) + '</b><span>' + esc(t.use) + '</span></div>'; }).join("") + '</div>'));
+    if (p.prep) add("prep", "Preparation", sec("prep", "Data cleaning & preparation", list(p.prep)));
+    if (p.method) add("method", "Method", sec("method", "Analysis methodology & workflow",
+      '<div class="pj-steps">' + p.method.steps.map(function (s, i) {
+        return '<div class="pj-step"><i>' + (i + 1) + '</i><div><b>' + esc(s.t) + '</b><span>' + esc(s.d) + '</span></div></div>';
+      }).join("") + '</div>' + tables(p.method.tables)));
+    if (p.code && p.code.length) {
+      codeBlocks = p.code;
+      add("code", "Code", sec("code", p.codeTitle || "Code", '<div class="pj-code-tabs" role="tablist">' + p.code.map(function (c, i) {
+        return '<button type="button" role="tab" data-act="code" data-i="' + i + '" class="' + (i === 0 ? "pj-active" : "") + '">' + esc(c.label) + '</button>';
+      }).join("") + '</div><div id="pjCodeView">' + codeView(0) + '</div>' + (p.codeNote ? '<p class="pj-note">' + esc(p.codeNote) + '</p>' : "")));
+    } else { codeBlocks = []; }
+    if (p.gallery && p.gallery.length) {
+      gal = { items: p.gallery, i: 0 };
+      add("gallery", "Gallery", sec("gallery", "Dashboards & visual gallery",
+        '<div class="pj-gal-main" data-act="lightbox"><button class="pj-arrow pj-prev" type="button" data-act="gprev" aria-label="Previous image">' + ICON_PREV + '</button>' +
+        '<div id="pjGalImg" style="display:contents">' + img(p.gallery[0].src, p.gallery[0].caption) + '</div>' +
+        '<button class="pj-arrow pj-next" type="button" data-act="gnext" aria-label="Next image">' + ICON_NEXT + '</button>' +
+        '<span class="pj-gal-hint">Click to enlarge</span><span class="pj-gal-count" id="pjGalCount">1 / ' + p.gallery.length + '</span></div>' +
+        '<div class="pj-gal-cap" id="pjGalCap"></div>' +
+        '<div class="pj-thumbs" role="tablist">' + p.gallery.map(function (g, i) {
+          return '<button type="button" data-act="gthumb" data-i="' + i + '" class="' + (i === 0 ? "pj-active" : "") + '" aria-label="' + esc(g.caption) + '">' + img(g.src, g.caption) + '</button>';
+        }).join("") + '</div>'));
+    }
+    var f = p.findings;
+    if (f) add("findings", "Findings", sec("findings", "Key findings & insights",
+      (f.cards ? '<div class="pj-kpis">' + f.cards.map(function (k) { return '<div class="pj-kpi"><b>' + esc(k.v) + '</b><span>' + esc(k.l) + '</span></div>'; }).join("") + '</div>' : "") +
+      (f.bullets ? '<h4>What the analysis shows</h4>' + list(f.bullets) : "") +
+      (f.bars ? '<h4>In numbers</h4>' + f.bars.map(function (b) {
+        var max = Math.max.apply(null, b.items.map(function (i) { return i.v; }));
+        return '<div class="pj-bars"><h5>' + esc(b.title) + '</h5>' + b.items.map(function (i) {
+          return '<div class="pj-bar"><span>' + esc(i.l) + '</span><div class="pj-bar-track"><span class="pj-bar-fill" style="--w:' + (i.v / max * 100).toFixed(1) + '%"></span></div><em>' + esc(i.d) + '</em></div>';
+        }).join("") + '</div>';
+      }).join("") : "") + tables(f.tables)));
+    if (p.business) add("business", "Business impact", sec("business", "Business interpretation",
+      (p.business.intro ? '<p>' + esc(p.business.intro) + '</p>' : "") +
+      '<div class="pj-biz">' + p.business.items.map(function (b) { return '<div><b>' + esc(b.t) + '</b><span>' + esc(b.d) + '</span></div>'; }).join("") + '</div>' +
+      tables(p.business.tables) +
+      (p.business.limits ? '<h4>Limitations noted in the project</h4>' + list(p.business.limits) : "")));
+    if (p.resources) add("resources", "Resources", sec("resources", "Project presentation, report & files",
+      '<div class="pj-res">' + p.resources.map(function (r) {
+        var openTab = r.kind === "PDF";
+        return '<a href="' + esc(r.file) + '" ' + (openTab ? 'target="_blank" rel="noopener"' : 'download') + '><i>' + esc(r.kind) + '</i><span><b>' + esc(r.label) + '</b><small>' + esc(r.meta) + '</small></span></a>';
+      }).join("") + '</div>'));
+
+    return hero + '<div class="pj-nav" role="navigation" aria-label="Project sections"><div class="pj-nav-in">' + nav.map(function (n, i) {
+      return '<button type="button" data-act="nav" data-t="' + n[0] + '" class="' + (i === 0 ? "pj-active" : "") + '">' + esc(n[1]) + '</button>';
+    }).join("") + '</div></div>' + html;
+  }
+
+  function open(id, trigger) {
+    var p = PROJECTS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    lastFocus = trigger || document.activeElement;
+    scroller.innerHTML = build(p);
+    scroller.scrollTop = 0;
+    setGallery(0, true);
+    var sw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add("pj-lock");
+    if (sw > 0) document.body.style.paddingRight = sw + "px";
+    modal.classList.add("pj-open"); modal.setAttribute("aria-hidden", "false");
+    setTimeout(function () { var c = $(".pj-close", modal); if (c) c.focus({ preventScroll: true }); }, 60);
+    observeBars();
+  }
+  function close() {
+    if (lbOpen) { closeLb(); return; }
+    modal.classList.remove("pj-open"); modal.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("pj-lock"); document.body.style.paddingRight = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    setTimeout(function () { if (!modal.classList.contains("pj-open")) scroller.innerHTML = ""; }, 400);
+  }
+  function observeBars() {
+    var groups = $$(".pj-bars", scroller);
+    if (!("IntersectionObserver" in window)) { groups.forEach(function (g) { g.classList.add("pj-go"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("pj-go"); io.unobserve(e.target); } });
+    }, { root: scroller, threshold: 0.2 });
+    groups.forEach(function (g) { io.observe(g); });
+  }
+
+  function setGallery(i, skipImg) {
+    if (!gal.items.length) return;
+    gal.i = (i + gal.items.length) % gal.items.length;
+    var g = gal.items[gal.i];
+    var holder = $("#pjGalImg"); if (!holder) return;
+    if (!skipImg) holder.innerHTML = img(g.src, g.caption);
+    $("#pjGalCap").innerHTML = esc(g.caption) + (g.sub ? '<small>' + esc(g.sub) + '</small>' : "");
+    $("#pjGalCount").textContent = (gal.i + 1) + " / " + gal.items.length;
+    $$(".pj-thumbs button", scroller).forEach(function (b, k) {
+      b.classList.toggle("pj-active", k === gal.i);
+      if (k === gal.i) { var r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.clientWidth / 2 + b.clientWidth / 2, behavior: "smooth" }); }
+    });
+  }
+  function openLb() {
+    lbOpen = true; lb.classList.add("pj-open"); lb.setAttribute("aria-hidden", "false"); updLb();
+    $(".pj-close", lb).focus({ preventScroll: true });
+  }
+  function closeLb() { lbOpen = false; lb.classList.remove("pj-open"); lb.setAttribute("aria-hidden", "true"); }
+  function updLb() {
+    var g = gal.items[gal.i]; lbImg.src = g.src; lbImg.alt = g.caption;
+    lbCap.textContent = g.caption + "  (" + (gal.i + 1) + " / " + gal.items.length + ")";
+  }
+  function stepLb(d) { setGallery(gal.i + d); updLb(); }
+
+  modal.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act]"); if (!t) return;
+    var a = t.getAttribute("data-act");
+    if (a === "close") close();
+    else if (a === "nav") {
+      var s = $("#pj-sec-" + t.getAttribute("data-t"), scroller); if (!s) return;
+      var top = s.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - $(".pj-nav", scroller).offsetHeight + 1;
+      if (t.getAttribute("data-t") === "overview") top = 0;   /* first pill returns to the hero */
+      scroller.scrollTo({ top: top, behavior: "smooth" });
+    }
+    else if (a === "gprev") { e.stopPropagation(); setGallery(gal.i - 1); }
+    else if (a === "gnext") { e.stopPropagation(); setGallery(gal.i + 1); }
+    else if (a === "gthumb") setGallery(+t.getAttribute("data-i"));
+    else if (a === "lightbox") openLb();
+    else if (a === "code") {
+      var i = +t.getAttribute("data-i");
+      $$(".pj-code-tabs button", scroller).forEach(function (b) { b.classList.toggle("pj-active", b === t); });
+      $("#pjCodeView").innerHTML = codeView(i);
+    }
+    else if (a === "copy") {
+      var txt = $("#pjCodeView pre code").textContent;
+      var done = function () { t.textContent = "Copied ✓"; setTimeout(function () { t.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+      else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (x) {} ta.remove(); done(); }
+    }
+  });
+  lb.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-lb]");
+    if (t) { var a = t.getAttribute("data-lb"); if (a === "close") closeLb(); else stepLb(a === "next" ? 1 : -1); }
+    else if (e.target === lb || e.target.classList.contains("pj-lb-stage")) closeLb();
+  });
+
+  /* scroll-spy for the section pills */
+  var ticking = false;
+  scroller.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var nav = $(".pj-nav", scroller); if (!nav) return;
+      var line = scroller.getBoundingClientRect().top + nav.offsetHeight + 40, act = null;
+      var secs = $$(".pj-sec", scroller);
+      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) act = s.getAttribute("data-sec"); });
+      /* at the very bottom the last (short) section is the active one */
+      if (secs.length && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6) act = secs[secs.length - 1].getAttribute("data-sec");
+      var row = $(".pj-nav-in", nav);
+      $$("button", row).forEach(function (b) {
+        var on = b.getAttribute("data-t") === act; b.classList.toggle("pj-active", on);
+        if (on && (b.offsetLeft + b.offsetWidth > row.scrollLeft + row.clientWidth || b.offsetLeft < row.scrollLeft)) row.scrollTo({ left: b.offsetLeft - 40, behavior: "smooth" });
+      });
+    });
+  }, { passive: true });
+
+  document.addEventListener("keydown", function (e) {
+    if (!modal.classList.contains("pj-open")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (lbOpen) { if (e.key === "ArrowRight") stepLb(1); else if (e.key === "ArrowLeft") stepLb(-1); }
+    else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && $("#pjGalImg")) {
+      var g = $(".pj-gal-main", scroller).getBoundingClientRect(), s = scroller.getBoundingClientRect();
+      if (g.bottom > s.top && g.top < s.bottom) setGallery(gal.i + (e.key === "ArrowRight" ? 1 : -1));
+    }
+    if (e.key === "Tab") {   /* focus trap */
+      var root = lbOpen ? lb : modal;
+      var f = $$('button,a[href],[tabindex="0"]', root).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  renderCards();
+})();
 </script>
 </body>
 </html>
